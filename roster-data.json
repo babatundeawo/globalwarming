@@ -1,8 +1,9 @@
 {
+  "schema_version": 2,
   "generated_at": null,
   "repo": "babatundeawo/globalwarming",
   "total_checkins": 0,
   "total_students": 0,
-  "students": [],
-  "checkins": []
+  "average_progress": 0,
+  "completed_students": 0
 }
