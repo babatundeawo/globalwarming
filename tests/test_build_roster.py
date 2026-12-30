@@ -60,7 +60,7 @@ class BuildRosterTests(unittest.TestCase):
             self.assertEqual(output["total_students"], 1)
             serialized = json.dumps(output).lower()
             self.assertNotIn("ada o.", serialized)
-            self.assertNotIn("students", output)
+            self.assertFalse(any(key in output for key in ("students", "checkins", "names", "class_codes")))
 
     def test_rejects_invalid_progress(self):
         issue = {
