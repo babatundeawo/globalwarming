@@ -2174,7 +2174,7 @@ print("COURSE MODULE BUILT")
 checkin_hero = hero_block(
     eyebrow="Guided course · Check in",
     h1="Check in with your teacher",
-    lede="This sends your name and lesson progress to your teacher as a GitHub Issue, free, and nothing leaves this page until you choose to submit it on GitHub yourself.",
+    lede="Send a course progress check-in to your teacher using GitHub. Review the privacy notice before submitting; the repository issue may be publicly visible.",
     ctas_html='<a href="course.html" class="btn btn-ghost">← Back to course</a>',
     media_html="", readout_cells=[
         {"label": "Cost", "value": "0", "decimals": 0, "prefix": "₦", "suffix": "", "tone": "cool"},
@@ -2193,7 +2193,7 @@ checkin_body = """
 
     <div class="callout callout--note reveal">
       <span class="callout-label">Before you start</span>
-      <p>You'll need a free GitHub account to actually submit this (most students who code already have one). Consider using just your first name and last initial, e.g. "Ada O.", rather than your full name, since this can be visible publicly.</p>
+      <p>GitHub check-in issues may be public. Use only a first name plus last initial or a teacher-provided anonymous code. Do not enter a full name, email address, phone number, home address, health information, password, or any other private detail. The optional note is also published in the issue, so keep it non-personal.</p>
     </div>
 
     <form id="checkin-form" class="tool-panel reveal">
@@ -2228,7 +2228,7 @@ checkin_body = """
 page(
     filename="checkin.html",
     title="Check In With Your Teacher",
-    description="Send your lesson progress to your teacher via a free, pre-filled GitHub check-in, no account needed on this site, no data collected here.",
+    description="Send a course progress check-in to your teacher using GitHub. Read the privacy notice before submitting.",
     active="course",
     hero_html=checkin_hero,
     body_html=checkin_body,
@@ -2242,7 +2242,7 @@ print("CHECK-IN PAGE BUILT")
 dashboard_hero = hero_block(
     eyebrow="Guided course · Class dashboard",
     h1="Class Dashboard",
-    lede="A live view of every student check-in, built automatically by a free GitHub Action that watches the repo's Issues, so you never have to read a raw Issues list by hand.",
+    lede="A privacy-preserving overview of course participation, showing aggregate class totals without publishing learner names or individual progress records.",
     ctas_html='<a href="checkin.html" class="btn btn-ghost">Check In page →</a>'
               '<a href="for-teachers.html" class="btn btn-ghost">For teachers →</a>',
     media_html="", readout_cells=[
@@ -2258,7 +2258,7 @@ dashboard_body = """
     <div id="dashboard-mount" class="reveal"><div class="weather-loading">Loading dashboard&hellip;</div></div>
     <div class="callout callout--note reveal" style="margin-top:30px;">
       <span class="callout-label">How this stays up to date</span>
-      <p>Every time a check-in Issue is opened (or every six hours as a fallback), a free GitHub Action reads the repo's Issues, rebuilds <code>roster-data.json</code>, and commits it back, no server, no database, no cost. See <code>.github/workflows/update-dashboard.yml</code> and <code>scripts/build_roster.py</code> in the repo.</p>
+      <p>When a check-in Issue changes, the build workflow reads submissions and creates an aggregate <code>roster-data.json</code> for this public page. The published summary contains totals only; it does not include learner names, class codes, notes, lesson lists or issue links. The source GitHub Issues may still be public, so teachers should use an appropriately access-controlled repository when individual submissions must remain private. See <code>.github/workflows/deploy.yml</code> and <code>scripts/build_roster.py</code>.</p>
     </div>
   </div>
 </section>
@@ -2267,7 +2267,7 @@ dashboard_body = """
 page(
     filename="class-dashboard.html",
     title="Class Dashboard",
-    description="An auto-updating class dashboard showing every student's lesson check-ins, built with a free GitHub Action, no backend required.",
+    description="An auto-updating class dashboard showing aggregate course participation totals without publishing learner identities.",
     active="course",
     hero_html=dashboard_hero,
     body_html=dashboard_body,
