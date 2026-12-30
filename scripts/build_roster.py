@@ -16,8 +16,8 @@ from datetime import datetime, timezone
 REPO = os.environ.get("GITHUB_REPOSITORY", "")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 OUT_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "roster-data.json")
-NAME_RE = re.compile(r"^\\*\\*Name:\\*\\*\\s*(.+)$", re.MULTILINE)
-PROGRESS_RE = re.compile(r"^\\*\\*Progress:\\*\\*\\s*(\\d+)\\s*of\\s*8\\b", re.MULTILINE)
+NAME_RE = re.compile(r"^\*\*Name:\*\*\s*(.+)$", re.MULTILINE)
+PROGRESS_RE = re.compile(r"^\*\*Progress:\*\*\s*(\d+)\s*of\s*8\b", re.MULTILINE)
 
 
 def api_get(path):
@@ -88,7 +88,7 @@ def write_summary(summary):
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as handle:
             json.dump(output, handle, indent=2)
-            handle.write("\\n")
+            handle.write("\n")
         os.replace(temp_path, OUT_PATH)
     finally:
         if os.path.exists(temp_path):
