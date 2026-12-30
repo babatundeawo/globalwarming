@@ -44,7 +44,7 @@ It was written by Babatunde Ayoola Awoyemi (Techbase Consultant Services), drawi
 1. Open the [live site](https://babatundeawo.github.io/globalwarming/).
 2. Start with **What Is Global Warming?** for free exploration, or the **8-Lesson Course** for a guided path.
 3. Try the **Simulator**, **Data Explorer** and **Quiz** to test what you have learned.
-4. Teachers can find pacing guidance and the printable packet on the **For Teachers** page. Students check in to a class from the **Check-in** page, which opens a pre-filled GitHub issue.
+4. Teachers can find pacing guidance and the printable packet on the **For Teachers** page. Students can submit a course check-in through a pre-filled GitHub Issue. GitHub Issues may be public; the public dashboard displays aggregate totals only.
 5. To use the site offline, choose *Install* when your browser offers it. On iPhone or iPad, open it in Safari, tap Share, then Add to Home Screen.
 
 ## Tech stack
@@ -74,9 +74,9 @@ docs/             Guides for running and customizing the site
 
 Spotted a mistake or have an idea? [Open an issue](https://github.com/babatundeawo/globalwarming/issues/new/choose). To propose a change, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Security
+## Privacy and security
 
-Please report vulnerabilities privately, as described in [SECURITY.md](SECURITY.md).
+Please report vulnerabilities privately, as described in [SECURITY.md](SECURITY.md). GitHub check-in Issues may be public. The public class dashboard publishes aggregate counts only, not learner names or individual records. Do not submit sensitive student information through a public Issue. See [the repository audit](docs/AUDIT.md) for the remaining limitations.
 
 ## Credits
 
