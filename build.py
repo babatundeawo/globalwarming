@@ -89,6 +89,9 @@ ACT_ITEMS = [
 ]
 TAIL_ITEMS = [
     ("data-explorer.html", "Data Explorer", "data"),
+    ("nigeria-climate.html", "Nigeria Climate Watch", "data"),
+    ("stem-lab.html", "STEM Lab & Challenges", "data"),
+    ("country-comparisons.html", "Global Comparisons", "data"),
     ("simulator.html", "Simulator", "simulator"),
     ("quiz.html", "Quiz", "quiz"),
     ("glossary.html", "Glossary", "glossary"),
@@ -109,7 +112,10 @@ PAGES_DATA = [
     ("♻️", "Reduce, Reuse, Recycle", "The three Rs, in the order that matters", "recycle.html", "Take Action"),
     ("☀️", "Clean Energy", "Solar, wind, and Nigeria's untapped opportunity", "clean-energy.html", "Take Action"),
     ("✅", "Action Hub", "A tickable checklist of real actions", "action-hub.html", "Take Action"),
-    ("📊", "Data Explorer", "Live weather plus CO2, temperature and renewables charts", "data-explorer.html", "Go further"),
+    ("📊", "Data Explorer", "Live weather, climate indicators and sourced graphs", "data-explorer.html", "Go further"),
+    ("🇳🇬", "Nigeria Climate Watch", "Nigeria observations, climate risks and local resilience", "nigeria-climate.html", "Go further"),
+    ("🧪", "STEM Lab & Challenges", "Practical investigations, projects and assessment rubrics", "stem-lab.html", "Go further"),
+    ("🌐", "Global Comparisons", "Compare emissions and clean electricity across countries", "country-comparisons.html", "Go further"),
     ("🧪", "Climate Simulator", "Drag the CO2 slider and watch the greenhouse effect happen", "simulator.html", "Go further"),
     ("🎯", "Quiz", "Ten questions testing what you have learned", "quiz.html", "Go further"),
     ("📖", "Glossary & Sources", "Every tricky term, plus where the numbers come from", "glossary.html", "Go further"),
@@ -1408,82 +1414,43 @@ page(
 data_hero = hero_block(
     eyebrow="Go further · Data",
     h1="The Data Explorer",
-    lede="Three real, sourced datasets, visualised: the long climb of atmospheric CO2, the warmest years on record, and how fast renewables are growing, plus Nigeria's own 2025 flood numbers.",
+    lede="Explore current climate indicators, atmospheric CO₂, temperature records, ocean heat, sea level and the energy transition—with clear dates, units and scientific sources.",
     ctas_html='<a href="quiz.html" class="btn btn-primary">Next: take the quiz →</a>',
     media_html="", readout_cells=[
-        {"label": "CO2, Mauna Loa, 2025 average", "value": "427.4", "decimals": 1, "suffix": " ppm", "tone": "warm",
+        {"label": "Mauna Loa CO₂, 2025 annual mean", "value": "427.35", "decimals": 2, "suffix": " ppm", "tone": "warm",
          "id": "hero-co2-value", "label_id": "hero-co2-label", "badge_id": "hero-co2-badge"},
-        {"label": "3 warmest years on record", "value": "2023", "decimals": 0, "suffix": " to 2025", "tone": "alert"},
+        {"label": "Warmest years on record", "value": "4", "decimals": 0, "suffix": " · 2023–26", "tone": "alert"},
     ],
     narrow=True,
 )
 
 data_body = """
-<section class="section">
-  <div class="wrap">
-    <div class="chart-card reveal">
-      <h3>🌤️ Today's weather</h3>
-      <p class="chart-meta">Live, right now, defaults to Ibadan, or search any city</p>
-      <div id="weather-mount"></div>
-      <p class="source-note">Weather data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (free, no key, CC BY 4.0). One important distinction: this is <strong>weather</strong>, today, one place. The charts below are <strong>climate</strong>, decades, the whole planet. A hot or rainy day here says nothing about global warming on its own; see <a href="what-is-global-warming.html">Weather vs. Climate</a>.</p>
+<section class="section"><div class="wrap">
+  <div class="climate-snapshot reveal">
+    <span class="eyebrow">WMO State of the Climate · 2026 update</span><h2>The latest climate signals</h2>
+    <p>Latest published indicators available at the end of 2026. Partial-year estimates are clearly separated from final annual records.</p>
+    <div class="snapshot-grid">
+      <article class="snapshot-stat"><span class="snapshot-value">1.47°C</span><span class="snapshot-label">Global temperature anomaly, Jan–Sep 2026 vs 1850–1900</span><small>Preliminary nine-dataset average</small></article>
+      <article class="snapshot-stat"><span class="snapshot-value">426.8 ppm</span><span class="snapshot-label">Global mean atmospheric CO₂ in 2025</span><small>WMO greenhouse-gas bulletin</small></article>
+      <article class="snapshot-stat"><span class="snapshot-value">Record</span><span class="snapshot-label">Ocean heat content in 2025</span><small>Jan–Jul 2026 preliminary data suggest another record</small></article>
+      <article class="snapshot-stat"><span class="snapshot-value">Record</span><span class="snapshot-label">Global mean sea level in 2026</span><small>Satellite era began in 1993</small></article>
     </div>
-
-    <div class="chart-card reveal">
-      <h3>📡 Live right now</h3>
-      <p class="chart-meta">Fetched fresh on every visit, this is the site checking its own knowledge base against the real, current data</p>
-      <div class="live-readings" id="live-readings"><p class="chart-meta">Live figures are loading&hellip;</p></div>
-      <p class="source-note">Source: <a href="https://global-warming.org/" target="_blank" rel="noopener">global-warming.org</a>'s free API, itself republishing NOAA Mauna Loa CO2 and NASA GISTEMP global temperature data. This is the only panel on this page that updates itself. The charts and figures below it are annual/full-year data, so they'll keep reading "2025" until 2026 itself is over and NOAA publishes a final 2026 figure, that's normal, not stale.</p>
-    </div>
-
-    <div class="chart-card reveal">
-      <h3>Atmospheric CO2 is still climbing</h3>
-      <p class="chart-meta">Annual mean CO2 concentration, Mauna Loa Observatory, Hawaii (parts per million)</p>
-      <div class="chart-wrap"><canvas id="chart-co2"></canvas></div>
-      <p class="source-note">Source: NOAA Global Monitoring Laboratory, Mauna Loa Observatory annual mean CO2 records.</p>
-    </div>
-
-    <div class="chart-card reveal">
-      <h3>2023, 2024 and 2025: the three warmest years on record</h3>
-      <p class="chart-meta">Global surface temperature anomaly vs. the 20th-century (1901 to 2000) average</p>
-      <div class="chart-wrap"><canvas id="chart-warm"></canvas></div>
-      <p class="source-note">Source: NOAA National Centers for Environmental Information (NCEI), annual global climate reports. The ten warmest years on record have all occurred since 2015.</p>
-    </div>
-
-    <div class="chart-card reveal">
-      <h3>Renewables are closing in on coal</h3>
-      <p class="chart-meta">Share of global electricity generation from renewable sources</p>
-      <div style="display:grid;gap:14px;margin-top:10px;">
-        <div><div style="display:flex;justify-content:space-between;font-size:.85rem;font-weight:700;margin-bottom:4px;"><span>~2015</span><span>23%</span></div><div class="result-bar" style="background:var(--line-soft);"><span style="width:23%;background:var(--teal-200);"></span></div></div>
-        <div><div style="display:flex;justify-content:space-between;font-size:.85rem;font-weight:700;margin-bottom:4px;"><span>2024</span><span>32%</span></div><div class="result-bar" style="background:var(--line-soft);"><span style="width:32%;"></span></div></div>
-        <div><div style="display:flex;justify-content:space-between;font-size:.85rem;font-weight:700;margin-bottom:4px;"><span>2025</span><span>34%</span></div><div class="result-bar" style="background:var(--line-soft);"><span style="width:34%;"></span></div></div>
-      </div>
-      <p class="source-note">Source: International Energy Agency, Global Energy Review 2026, electricity supply.</p>
-    </div>
-
-    <div class="chart-card reveal">
-      <h3>Nigeria, 2025: a year of climate extremes</h3>
-      <div class="fact-strip" style="margin-top:6px;">
-        <div class="fact"><div class="fv">30 / 36</div><div class="fl">states flagged at high flood risk</div></div>
-        <div class="fact"><div class="fv">~15M</div><div class="fl">Nigerians estimated at flood risk</div></div>
-        <div class="fact"><div class="fv">42°C</div><div class="fl">peak heat recorded in the north</div></div>
-        <div class="fact"><div class="fv">35M</div><div class="fl">people projected at food-insecurity risk into 2026</div></div>
-      </div>
-      <p class="source-note">Sources: Nigeria's 2025 Annual Flood Outlook (NIHSA/NEMA), NiMet heat advisories, WFP food security projections.</p>
-    </div>
-
-    <div class="chart-card reveal">
-      <h3>🇳🇬 Nigeria at a glance: the longer trend</h3>
-      <p class="chart-meta">One extreme year matters less than the direction of travel. Here's what Nigeria's own weather agency has tracked over decades.</p>
-      <div class="fact-strip" style="margin-top:6px;">
-        <div class="fact"><div class="fv">+0.8°C</div><div class="fl">average annual warming, 1960s to 2006</div></div>
-        <div class="fact"><div class="fv">+1.1 to 2.5°C</div><div class="fl">projected further warming by 2060</div></div>
-        <div class="fact"><div class="fv">0.4 to 1.0m</div><div class="fl">projected sea-level rise by 2100</div></div>
-        <div class="fact"><div class="fv">7M</div><div class="fl">people hit by the 2012 floods, the last comparable event before 2025</div></div>
-      </div>
-      <p class="source-note">Sources: Nigerian Meteorological Agency (NiMet); UNEP/GRID Interactive Country Fiches, "Climate change · Nigeria"; 2012 flood impact figures from Nigeria's post-disaster needs assessment. These are historical and projected figures, not live data, unlike the panel above them.</p>
-    </div>
+    <p class="source-note">The 1.47°C value is a January–September estimate relative to 1850–1900. It is not a final 2026 annual value and must not be mixed with the NOAA chart below, which uses the 1901–2000 baseline.</p>
+    <p class="source-note">Source: <a href="https://wmo.int/media/press-release/state-of-climate-2026-gives-new-meaning-phrase-charts" target="_blank" rel="noopener">WMO State of the Climate 2026</a>.</p>
   </div>
-</section>
+  <div class="chart-card reveal"><h3>🌤️ Today's weather</h3><p class="chart-meta">Live conditions, defaulting to Ibadan. Search another city or use your location.</p><div id="weather-mount"></div><p class="source-note">Weather is a short-term condition at one place; climate is the long-term pattern. A hot day alone does not demonstrate global warming. Data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>.</p></div>
+  <div class="chart-card reveal"><h3>📡 Live climate readings</h3><p class="chart-meta">Retrieved when this page loads. Check provider timestamps and notes.</p><div class="live-readings" id="live-readings"><p class="chart-meta">Live figures are loading…</p></div><p class="source-note">Feed: <a href="https://global-warming.org/" target="_blank" rel="noopener">Global-warming.org API</a>, which republishes scientific data. It may be delayed or unavailable; it is not a substitute for official annual datasets.</p></div>
+  <div class="chart-card reveal"><h3>Atmospheric CO₂ keeps rising</h3><p class="chart-meta">Annual mean at Mauna Loa Observatory, ppm. Final annual series currently extends through 2025.</p><div class="chart-wrap"><canvas id="chart-co2" role="img" aria-label="Line chart of annual mean carbon dioxide concentration at Mauna Loa from 1958 to 2025"></canvas></div><p class="source-note">Source: <a href="https://gml.noaa.gov/ccgg/trends/data.html" target="_blank" rel="noopener">NOAA Global Monitoring Laboratory</a>. Mauna Loa is a monitoring station, not a global mean. Its 2025 annual mean was 427.35 ppm.</p></div>
+  <div class="chart-card reveal"><h3>Recent annual global temperature anomalies</h3><p class="chart-meta">NOAA anomaly relative to the 20th-century (1901–2000) average. This baseline differs from the WMO pre-industrial comparison above.</p><div class="chart-wrap"><canvas id="chart-warm" role="img" aria-label="Bar chart of global annual temperature anomalies for 2023 to 2025 relative to the 1901 to 2000 average"></canvas></div><p class="source-note">Source: <a href="https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/global/time-series" target="_blank" rel="noopener">NOAA NCEI</a>. The partial 2026 WMO value is displayed separately.</p></div>
+  <div class="indicator-grid reveal">
+    <article class="indicator-card"><span class="indicator-icon">🌊</span><span class="indicator-kicker">Ocean heat</span><strong>Record high</strong><p>Upper-2,000-metre ocean heat content reached a record in 2025. Preliminary observations through July 2026 indicate a further record.</p></article>
+    <article class="indicator-card"><span class="indicator-icon">📏</span><span class="indicator-kicker">Sea level</span><strong>Record high in 2026</strong><p>Global mean sea level reached a record in the satellite record. Local change varies with land movement, currents and regional factors.</p></article>
+    <article class="indicator-card"><span class="indicator-icon">🧊</span><span class="indicator-kicker">Polar sea ice</span><strong>Very low extremes</strong><p>WMO reports a very low Arctic annual maximum and the third-lowest Antarctic annual maximum in the satellite era in 2026.</p></article>
+  </div>
+  <p class="source-note">Sources: <a href="https://public.wmo.int/resources/publication-series/state-of-climate-update-cop/state-of-climate-update-cop31" target="_blank" rel="noopener">WMO COP31 climate update</a>; <a href="https://science.nasa.gov/earth/earth-observatory/arctic-sea-ice-shrinks-to-its-2026-minimum/" target="_blank" rel="noopener">NASA Arctic sea-ice update</a>.</p>
+  <div class="chart-card reveal"><h3>Renewable electricity is growing</h3><p class="chart-meta">Share of global electricity generation from renewable sources.</p><div class="renewable-bars"><div class="renewable-row"><span>2015</span><div class="renewable-track"><i style="width:23.8%"></i></div><b>23.8%</b></div><div class="renewable-row"><span>2024</span><div class="renewable-track"><i style="width:32%"></i></div><b>32.0%</b></div><div class="renewable-row"><span>2025</span><div class="renewable-track"><i style="width:33.8%"></i></div><b>33.8%</b></div></div><p class="source-note">Source: <a href="https://ourworldindata.org/grapher/electricity-mix?frequency=annual&metric=share_of_generation&source=renewables" target="_blank" rel="noopener">Our World in Data / Ember</a>. Electricity only—not transport, heating and all industrial energy.</p></div>
+  <div class="callout callout--try reveal"><span class="callout-label">Explore further</span><p>Investigate Nigeria's local observations, compare countries, or turn the datasets into practical investigations.</p><div class="hero-ctas"><a class="btn btn-primary" href="nigeria-climate.html">Nigeria Climate Watch →</a><a class="btn btn-ghost" href="country-comparisons.html">Compare countries →</a><a class="btn btn-ghost" href="stem-lab.html">STEM Lab →</a></div></div>
+</div></section>
 """
 
 page(
