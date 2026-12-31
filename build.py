@@ -244,18 +244,46 @@ def _cls(key, active):
 
 
 def nav_html(active):
-    learn_active = any(k == active for _, _, k in LEARN_ITEMS)
+    learn_active = active == "course" or any(k == active for _, _, k in LEARN_ITEMS)
     act_active = any(k == active for _, _, k in ACT_ITEMS)
-    learn_pop = "\n".join(
-        '<a href="%s">%s</a>' % (href, label) for href, label, _ in LEARN_ITEMS
+    data_keys = {"data", "nigeria", "stem", "comparisons"}
+    tool_keys = {"simulator", "quiz", "glossary"}
+    data_active = active in data_keys
+    tools_active = active in tool_keys
+
+    def links(items):
+        return "\\n".join(
+            '<a href="%s">%s</a>' % (href, label) for href, label, _ in items
+        )
+
+    learn_links = links([("course.html", "8-Lesson Course", "course")] + LEARN_ITEMS)
+    learn_links += "\\n" + "\\n".join(
+        '<a href="lesson-%s.html">Lesson %s</a>' % (n, n) for n in range(1, 9)
     )
-    act_pop = "\n".join(
-        '<a href="%s">%s</a>' % (href, label) for href, label, _ in ACT_ITEMS
-    )
-    tail_links = "\n".join(
-        '<a class="nav-link%s" href="%s">%s</a>' % (_cls(k, active), href, label)
-        for href, label, k in TAIL_ITEMS
-    )
+    action_links = links(ACT_ITEMS)
+    data_items = [
+        ("data-explorer.html", "Data Explorer", "data"),
+        ("nigeria-climate.html", "Nigeria Climate Watch", "nigeria"),
+        ("stem-lab.html", "STEM Lab &amp; Challenges", "stem"),
+        ("country-comparisons.html", "Global Comparisons", "comparisons"),
+    ]
+    tool_items = [
+        ("simulator.html", "Climate Simulator", "simulator"),
+        ("quiz.html", "Quiz", "quiz"),
+        ("glossary.html", "Glossary &amp; Sources", "glossary"),
+    ]
+    educator_items = [
+        ("for-teachers.html", "Teacher Resources", "teachers"),
+        ("class-dashboard.html", "Class Dashboard", "dashboard"),
+        ("checkin.html", "Learner Check In", "checkin"),
+        ("certificate.html", "Certificate", "certificate"),
+    ]
+    dropdown = lambda label, href, is_active, content: (
+        '<div class="nav-group">'
+        '<a class="nav-link%s" href="%s" aria-haspopup="true">%s<span class="nav-caret" aria-hidden="true"></span></a>'
+        '<div class="nav-pop">%s</div></div>'
+    ) % (" is-active" if is_active else "", href, label, content)
+
     return """<header class="site-header">
     <nav class="nav" aria-label="Primary">
       <a href="index.html" class="brand">
@@ -264,15 +292,10 @@ def nav_html(active):
       </a>
       <div class="nav-desktop">
         <a class="nav-link%s" href="index.html">Home</a>
-        <a class="nav-link%s" href="course.html">Course</a>
-        <div class="nav-group">
-          <a class="nav-link%s" href="what-is-global-warming.html" aria-haspopup="true">Learn</a>
-          <div class="nav-pop">%s</div>
-        </div>
-        <div class="nav-group">
-          <a class="nav-link%s" href="action-hub.html" aria-haspopup="true">Take Action</a>
-          <div class="nav-pop">%s</div>
-        </div>
+        %s
+        %s
+        %s
+        %s
         %s
       </div>
       <div class="nav-cta">
@@ -285,43 +308,31 @@ def nav_html(active):
   <div class="mobile-menu-backdrop" id="mobile-menu-backdrop"></div>
   <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site menu">
     <div class="mobile-menu-head">
-      <span>Menu</span>
+      <span>Explore the site</span>
       <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Close menu">✕</button>
     </div>
     <div class="mobile-menu-body">
-      <a style="font-weight:800;font-size:1.1rem;" href="index.html">Home</a>
-      <a style="font-weight:800;font-size:1.1rem;" href="course.html">Course</a>
+      <a class="mm-home" href="index.html">Home</a>
       <div class="mm-section"><h4>Learn</h4>%s</div>
       <div class="mm-section"><h4>Take Action</h4>%s</div>
-      <div class="mm-section"><h4>Go further</h4>
-        <a href="data-explorer.html">Data Explorer</a>
-        <a href="nigeria-climate.html">Nigeria Climate Watch</a>
-        <a href="stem-lab.html">STEM Lab &amp; Challenges</a>
-        <a href="country-comparisons.html">Global Comparisons</a>
-        <a href="simulator.html">Climate Simulator</a>
-        <a href="quiz.html">Quiz</a>
-        <a href="glossary.html">Glossary</a>
-        <a href="about.html">About</a>
-      </div>
-      <div class="mm-section"><h4>Guided course</h4>
-        <a href="course.html">8-Lesson Course</a>
-        <a href="checkin.html">Check In</a>
-        <a href="class-dashboard.html">Class Dashboard</a>
-        <a href="for-teachers.html">For Teachers</a>
-        <a href="certificate.html">Certificate</a>
-      </div>
+      <div class="mm-section"><h4>Climate Data &amp; STEM</h4>%s</div>
+      <div class="mm-section"><h4>Tools</h4>%s</div>
+      <div class="mm-section"><h4>For Educators</h4>%s</div>
+      <div class="mm-section"><h4>More</h4><a href="about.html">About</a></div>
     </div>
   </div>""" % (
         _cls("home", active),
-        _cls("course", active),
-        " is-active" if learn_active else "",
-        learn_pop,
-        " is-active" if act_active else "",
-        act_pop,
-        tail_links,
+        dropdown("Learn", "what-is-global-warming.html", learn_active, learn_links),
+        dropdown("Take Action", "action-hub.html", act_active, action_links),
+        dropdown("Climate Data", "data-explorer.html", data_active, links(data_items)),
+        dropdown("Tools", "simulator.html", tools_active, links(tool_items)),
+        dropdown("Educators", "for-teachers.html", active in {"teachers", "dashboard", "checkin", "certificate"}, links(educator_items)),
         HEADER_TOOLS_HTML,
-        "\n".join('<a href="%s">%s</a>' % (h, l) for h, l, _ in LEARN_ITEMS),
-        "\n".join('<a href="%s">%s</a>' % (h, l) for h, l, _ in ACT_ITEMS),
+        learn_links,
+        action_links,
+        links(data_items),
+        links(tool_items),
+        links(educator_items),
     )
 
 
