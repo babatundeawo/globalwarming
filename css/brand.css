@@ -226,3 +226,126 @@ body{ overscroll-behavior-y:auto; }
 @media(max-width:520px){.snapshot-grid{grid-template-columns:1fr 1fr}.snapshot-stat{min-height:145px;padding:14px}.lab-progress{grid-template-columns:1fr}.renewable-row{grid-template-columns:48px 1fr 52px;gap:8px}}
 [data-theme="dark"] .climate-snapshot{background:linear-gradient(145deg,var(--paper-raised),var(--teal-100))}
 @media print{.lab-progress-track,.lab-check input{print-color-adjust:exact}}
+
+
+/* =========================================================
+   Responsive layout hardening — prevent header, grid and chart
+   collisions across desktop, tablet and narrow/mobile screens.
+   ========================================================= */
+
+/* Keep flex/grid children shrinkable instead of forcing overflow. */
+main, main > *, .wrap, .section, .card, .tool-panel, .quiz-card,
+.hero-inner, .hero-inner > *, .grid, .grid > *, .snapshot-grid > *,
+.indicator-grid > *, .lab-grid > *, .lab-card, .risk-flow > * {
+  min-width: 0;
+}
+main img, main video, main canvas, main iframe { max-width: 100%; }
+pre, code { overflow-wrap: anywhere; }
+table { max-width: 100%; }
+
+/* Give the header its own full-width layout budget. The content pages
+   remain editorially narrow; the navigation must not inherit that limit. */
+.nav {
+  width: 100%;
+  max-width: none;
+  padding-inline: clamp(14px, 2.2vw, 34px);
+  gap: clamp(8px, 1vw, 16px);
+}
+.brand {
+  flex: 0 0 auto;
+  max-width: min(250px, 24vw);
+}
+.brand > span { overflow-wrap: normal; }
+.nav-desktop { flex: 1 1 auto; min-width: 0; justify-content: center; }
+.nav-link { padding-inline: clamp(.38em, .65vw, .72em); font-size: clamp(.76rem, .78vw, .88rem); }
+.nav-cta { flex: 0 0 auto; gap: 8px; }
+.header-tools { display:flex; align-items:center; gap:8px; flex:0 0 auto; }
+.icon-btn { flex:0 0 44px; }
+
+/* At widths where the full set of links cannot breathe, switch cleanly
+   to the accessible drawer instead of truncating the logo or colliding. */
+@media (max-width: 1500px) {
+  .nav-desktop { display:none; }
+  .menu-btn { display:flex; }
+  .brand { max-width: min(360px, 52vw); }
+  .nav-cta .btn-ghost { display:inline-flex; }
+}
+@media (min-width: 1501px) {
+  .mobile-menu, .mobile-menu-backdrop { display:none !important; }
+}
+@media (max-width: 700px) {
+  body { padding-top:64px; }
+  .nav { height:64px; padding-inline:14px; }
+  .brand { max-width:calc(100vw - 170px); font-size:.96rem; }
+  .brand small { display:none; }
+  .nav-cta .btn-ghost { display:none; }
+  .header-tools { gap:4px; }
+  .icon-btn { width:40px; height:40px; flex-basis:40px; }
+  .menu-btn { width:40px; height:40px; }
+}
+@media (max-width: 380px) {
+  .brand { max-width:calc(100vw - 142px); font-size:.88rem; gap:.45em; }
+  .brand .mark { width:28px; height:28px; }
+  .header-tools #share-btn { display:none; }
+}
+
+/* Fluid page gutters and hero proportions. */
+.wrap { padding-inline:clamp(14px, 3vw, 24px); }
+.hero-inner { padding-inline:clamp(14px, 3vw, 24px); gap:clamp(22px, 4vw, 40px); }
+.hero-inner > * { min-width:0; }
+.hero-media { width:100%; }
+@media (min-width: 901px) and (max-width: 1200px) {
+  .hero-inner { grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); }
+}
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns:minmax(0,1fr); }
+  .hero-copy { min-width:0; }
+}
+@media (max-width: 600px) {
+  .section { padding-block:42px; }
+  .section--tight { padding-block:28px; }
+  .hero-inner { padding-top:26px; }
+  .hero h1 { font-size:clamp(2rem, 10vw, 3rem); overflow-wrap:normal; }
+  .hero .lede { font-size:1rem; }
+  .hero-ctas { align-items:stretch; }
+  .hero-ctas .btn { justify-content:center; }
+  .card, .indicator-card, .lab-card { padding:18px; }
+}
+
+/* Prevent data cards, risk diagrams and progress panels from colliding. */
+.snapshot-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.indicator-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.lab-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.lab-progress { grid-template-columns:minmax(0,1fr) minmax(140px,260px); }
+.risk-flow { grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr); }
+@media (max-width: 980px) {
+  .snapshot-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .indicator-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .lab-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .risk-flow { grid-template-columns:minmax(0,1fr); }
+  .risk-flow > strong { text-align:center; }
+}
+@media (max-width: 640px) {
+  .snapshot-grid, .indicator-grid, .lab-grid { grid-template-columns:minmax(0,1fr); }
+  .snapshot-stat { min-height:0; }
+  .lab-progress { grid-template-columns:minmax(0,1fr); }
+  .renewable-row { grid-template-columns:52px minmax(0,1fr) 54px; gap:8px; }
+  .readout-inner { gap:16px; padding-inline:16px; }
+  .readout-cell { min-width:calc(50% - 12px); }
+}
+
+/* Long labels and technical values should wrap inside their own cards. */
+.snapshot-value, .snapshot-label, .indicator-card strong, .lab-card h3,
+.rubric span, .risk-flow span, .renewable-row, .fact .fv {
+  overflow-wrap:anywhere;
+}
+.snapshot-stat small { overflow-wrap:anywhere; }
+.chart-wrap, .chart-container, .chart-card, .graph-card { min-width:0; max-width:100%; }
+canvas { max-width:100%; }
+
+/* Floating controls respect safe areas and no longer obscure narrow content. */
+.back-to-top { right:max(12px, env(safe-area-inset-right, 0px)); bottom:max(12px, env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 480px) {
+  .back-to-top { width:42px; height:42px; right:12px; bottom:12px; }
+  .update-toast, .ios-toast { width:calc(100vw - 24px); flex-wrap:wrap; }
+}
