@@ -1463,6 +1463,105 @@ page(
     extra_scripts='<script src="js/weather.js"></script>\n' + CHART_SCRIPT + '\n<script src="js/charts.js"></script>\n<script src="js/live-data.js"></script>',
 )
 
+
+# =========================================================
+# NIGERIA CLIMATE WATCH
+# =========================================================
+nigeria_hero = hero_block(
+    eyebrow="Regional climate science · Nigeria",
+    h1="Nigeria Climate Watch",
+    lede="Explore what climate observations mean for Nigerian communities—from extreme heat and changing rainfall to floods, drought risk and practical adaptation. Evidence is labelled by source and observation period.",
+    ctas_html='<a href="stem-lab.html" class="btn btn-primary">Try a field investigation →</a><a href="data-explorer.html" class="btn btn-ghost">Global indicators</a>',
+    media_html="", readout_cells=[
+        {"label": "2025 heat", "value": "23", "decimals": 0, "suffix": " cities ≥40°C", "tone": "warm"},
+        {"label": "Warming trend", "value": "0.21", "decimals": 2, "suffix": "°C / decade since 1970", "tone": "alert"},
+    ], narrow=True,
+)
+nigeria_body = """
+<section class="section"><div class="wrap">
+  <div class="climate-snapshot reveal"><span class="eyebrow">NiMet · State of the Climate in Nigeria 2025</span><h2>What the national observations show</h2>
+    <div class="snapshot-grid">
+      <article class="snapshot-stat"><span class="snapshot-value">9 of 10</span><span class="snapshot-label">Years from 2016–2025 ranked among Nigeria's 12 warmest on record</span><small>NiMet report, 2025</small></article>
+      <article class="snapshot-stat"><span class="snapshot-value">23 cities</span><span class="snapshot-label">Recorded daytime temperatures of at least 40°C in 2025</span><small>NiMet report, 2025</small></article>
+      <article class="snapshot-stat"><span class="snapshot-value">44.6°C</span><span class="snapshot-label">Reported maximum temperature in Nguru, Yobe State</span><small>2025 observation</small></article>
+      <article class="snapshot-stat"><span class="snapshot-value">100 days</span><span class="snapshot-label">Days above 40°C reported for Nguru in 2025</span><small>Not a national average</small></article>
+    </div>
+    <p class="source-note">These are observations for 2025, not a forecast for 2027 or a claim that every Nigerian location experienced the same conditions. Primary source: <a href="https://nimet.gov.ng/downloader?file=admin%2Fuploads%2Fpublications%2F698f49a29a834_State+of+the+Climate+2025.pdf.pdf" target="_blank" rel="noopener">NiMet, State of the Climate in Nigeria 2025 (PDF)</a>.</p>
+  </div>
+  <div class="grid grid-2 reveal">
+    <article class="card"><span class="eyebrow">Historical context</span><h3>Warming and rainfall patterns</h3><p>The World Bank Climate Change Knowledge Portal reports an ERA5-based temperature trend of about 0.21°C per decade in Nigeria since 1970. Its country summary uses 1995–2014 as a historical baseline; projections are based on CMIP6 models and named emissions scenarios.</p><p><a href="https://climateknowledgeportal.worldbank.org/country/nigeria" target="_blank" rel="noopener">Explore Nigeria's climate profile →</a></p></article>
+    <article class="card"><span class="eyebrow">Recent impacts</span><h3>Floods and dry spells</h3><p>NiMet's 2025 report describes flood events in states including Niger, Kwara, Borno, Ondo and Rivers, alongside prolonged dry spells in parts of Oyo and Kwara. Local impacts depend on rainfall, drainage, land use, exposure and preparedness.</p><p><a href="https://nimet.gov.ng/" target="_blank" rel="noopener">NiMet official website →</a></p></article>
+  </div>
+  <div class="chart-card reveal"><h3>Understand climate risk—not just hazards</h3><p>Climate risk emerges from the interaction of a hazard (such as extreme heat or intense rainfall), exposure (people, farms, roads and buildings in harm's way), and vulnerability (how sensitive those systems are and how much capacity they have to respond).</p><div class="risk-flow"><div><b>Hazard</b><span>Heat · heavy rain · drought</span></div><strong>×</strong><div><b>Exposure</b><span>People · homes · crops · roads</span></div><strong>×</strong><div><b>Vulnerability</b><span>Infrastructure · income · preparedness</span></div></div><p class="source-note">Framework and interactive maps: <a href="https://climateknowledgeportal.worldbank.org/country/nigeria" target="_blank" rel="noopener">World Bank Climate Change Knowledge Portal</a>.</p></div>
+  <div class="chart-card reveal"><h3>Community resilience actions</h3><div class="grid grid-2">
+    <div><h4>Heat resilience</h4><ul><li>Improve shade and tree cover where suitable.</li><li>Provide drinking water and cooler rest areas.</li><li>Use official heat-health guidance for outdoor work and school.</li></ul></div>
+    <div><h4>Flood resilience</h4><ul><li>Maintain drainage channels through safe, planned work.</li><li>Protect wetlands and avoid building in high-risk floodways.</li><li>Use official warnings and community evacuation plans.</li></ul></div>
+    <div><h4>Farm and water resilience</h4><ul><li>Use locally appropriate planting calendars and forecasts.</li><li>Improve soil cover, water storage and efficient irrigation.</li><li>Diversify crops where agronomically appropriate.</li></ul></div>
+    <div><h4>Energy resilience</h4><ul><li>Assess solar, storage and efficient cooling options.</li><li>Protect critical equipment from flood and heat damage.</li><li>Measure energy use before choosing interventions.</li></ul></div>
+  </div></div>
+  <div class="callout callout--try reveal"><span class="callout-label">Local research question</span><p>How do temperature, rainfall and land use shape climate risk in your local government area? Use the STEM Lab to plan a small investigation without collecting personal or sensitive information.</p><a class="btn btn-primary" href="stem-lab.html">Open STEM Lab →</a></div>
+</div></section>
+"""
+page(filename="nigeria-climate.html", title="Nigeria Climate Watch", description="Nigeria-focused climate observations, heat and flood risks, scientific context and community adaptation.", active="data", hero_html=nigeria_hero, body_html=nigeria_body)
+
+# =========================================================
+# STEM LAB AND CHALLENGES
+# =========================================================
+stem_hero = hero_block(
+    eyebrow="Investigate · Measure · Explain · Design",
+    h1="STEM Lab & Challenges",
+    lede="Turn climate science into practical work. Each investigation has a question, materials, method, analysis prompts and an assessment rubric. Progress is saved only in this browser on this device.",
+    ctas_html='<a href="course.html" class="btn btn-ghost">Guided lessons</a><a href="nigeria-climate.html" class="btn btn-primary">Local climate context →</a>',
+    media_html="", readout_cells=[
+        {"label": "Investigations", "value": "6", "decimals": 0, "suffix": "", "tone": "cool"},
+        {"label": "Design projects", "value": "3", "decimals": 0, "suffix": "", "tone": "warm"},
+    ], narrow=True,
+)
+stem_body = """
+<section class="section"><div class="wrap">
+  <div class="lab-progress reveal"><div><b id="lab-progress-count">0 of 6 investigations complete</b><p class="chart-meta">Checklist progress is stored locally in this browser. It is not sent to a teacher or uploaded to the website.</p></div><div class="lab-progress-track"><span id="lab-progress-bar"></span></div></div>
+  <div class="lab-grid">
+    <article class="lab-card reveal"><span class="lab-tag">Investigation 01 · 7 days</span><h3>Measure your microclimate</h3><p><b>Question:</b> How do shaded and sunny locations differ in temperature?</p><p><b>Materials:</b> Thermometer or sensor, notebook, clock, safe shaded and sunny sites.</p><ol><li>Choose two locations on the same school grounds.</li><li>Measure at the same times daily for seven days.</li><li>Keep sensor height and exposure consistent.</li><li>Calculate daily differences and plot both series.</li></ol><p><b>Analyse:</b> Which site is warmer? How do cloud, wind and time affect readings? What are the limits of a one-week study?</p><div class="rubric"><b>Assessment · 10 marks</b><span>Fair method 2 · Complete data 2 · Graph and units 2 · Interpretation 2 · Limitations 2</span></div><label class="lab-check"><input type="checkbox" data-lab-task="microclimate"> Mark investigation complete</label></article>
+    <article class="lab-card reveal"><span class="lab-tag">Investigation 02 · 14 days</span><h3>Weather versus climate</h3><p><b>Question:</b> How does daily weather compare with a long-term local climate pattern?</p><p><b>Materials:</b> Open-Meteo or NiMet records, spreadsheet or graph paper.</p><ol><li>Collect daily maximum temperature and rainfall for 14 days.</li><li>Find a published long-term monthly normal for the same location.</li><li>Compare the short sample with the normal, stating its period.</li><li>Explain why two weeks cannot establish a climate trend.</li></ol><p><b>Analyse:</b> What is an anomaly? What would a stronger study require?</p><div class="rubric"><b>Assessment · 10 marks</b><span>Data source 2 · Correct comparison 2 · Visualisation 2 · Reasoning 2 · Limitations 2</span></div><label class="lab-check"><input type="checkbox" data-lab-task="weather-climate"> Mark investigation complete</label></article>
+    <article class="lab-card reveal"><span class="lab-tag">Investigation 03 · 1 week</span><h3>School energy audit</h3><p><b>Question:</b> Where could a school reduce electricity use without reducing learning quality?</p><p><b>Materials:</b> Management permission, meter/bill data, appliance labels, audit sheet.</p><ol><li>List appliances and rated power; never open electrical equipment.</li><li>Estimate hours of use with staff permission.</li><li>Calculate energy as power (kW) × time (hours).</li><li>Identify efficiency actions and estimate savings.</li></ol><p><b>Analyse:</b> Which assumptions matter? How could a meter reading test the estimate?</p><div class="rubric"><b>Assessment · 10 marks</b><span>Safe method 2 · Data quality 2 · Calculations 2 · Feasible actions 2 · Communication 2</span></div><label class="lab-check"><input type="checkbox" data-lab-task="energy-audit"> Mark investigation complete</label></article>
+    <article class="lab-card reveal"><span class="lab-tag">Investigation 04 · 2 weeks</span><h3>Rainfall and drainage survey</h3><p><b>Question:</b> How does surface type affect where rainwater flows or collects?</p><p><b>Materials:</b> Site map, notebook, rainfall data, adult supervision.</p><ol><li>Sketch a small, safe school-ground area and mark surfaces.</li><li>After rain, observe water flow or pooling from a safe distance.</li><li>Note slopes, drains and permeable surfaces; never enter floodwater or drains.</li><li>Suggest one safe improvement and explain its likely effect.</li></ol><p><b>Analyse:</b> What evidence supports your explanation? What else affects flooding?</p><div class="rubric"><b>Assessment · 10 marks</b><span>Site sketch 2 · Observations 2 · Hazard awareness 2 · Explanation 2 · Proposal 2</span></div><label class="lab-check"><input type="checkbox" data-lab-task="drainage"> Mark investigation complete</label></article>
+    <article class="lab-card reveal"><span class="lab-tag">Investigation 05 · 3 days</span><h3>Solar cooker design test</h3><p><b>Question:</b> Which safe reflector and insulation design warms water most effectively?</p><p><b>Materials:</b> Cardboard, foil, dark container, clear cover, thermometer, water.</p><ol><li>Build a small solar cooker; do not use it to prepare food.</li><li>Use equal water volumes and starting temperatures.</li><li>Compare designs at the same time and orientation.</li><li>Record temperature every 10 minutes and plot results.</li></ol><p><b>Analyse:</b> How do reflection, absorption, insulation and clouds affect performance?</p><div class="rubric"><b>Assessment · 10 marks</b><span>Design 2 · Fair test 2 · Data and graph 2 · Explanation 2 · Safety 2</span></div><label class="lab-check"><input type="checkbox" data-lab-task="solar-cooker"> Mark investigation complete</label></article>
+    <article class="lab-card reveal"><span class="lab-tag">Investigation 06 · 1 week</span><h3>Carbon footprint estimation</h3><p><b>Question:</b> Which everyday activity contributes most to an example household or school footprint?</p><p><b>Materials:</b> Public calculator, fictional or anonymised example data, calculator.</p><ol><li>Use example data; do not collect classmates' or families' private bills.</li><li>Record assumptions for transport, electricity and waste.</li><li>Estimate emissions with a reputable calculator and stated factors.</li><li>Test how the result changes when one assumption changes.</li></ol><p><b>Analyse:</b> Which activity dominates? How uncertain is the estimate? What actions are equitable?</p><div class="rubric"><b>Assessment · 10 marks</b><span>Assumptions 2 · Calculation 2 · Uncertainty 2 · Action 2 · Reflection 2</span></div><label class="lab-check"><input type="checkbox" data-lab-task="footprint"> Mark investigation complete</label></article>
+  </div>
+  <h2 class="section-heading reveal">Team design projects</h2>
+  <div class="grid grid-3 reveal">
+    <article class="card"><span class="lab-tag">Project A</span><h3>Solar-powered study station</h3><p>Design a solar-powered lighting/charging concept. Estimate daily energy demand, panel output assumptions, storage, cost and safe installation requirements.</p><b>Deliverables</b><p>System diagram, energy calculations, bill of materials, safety notes and a three-minute pitch.</p></article>
+    <article class="card"><span class="lab-tag">Project B</span><h3>Heat-resilient classroom</h3><p>Propose passive cooling improvements using shade, ventilation, roof reflectance and vegetation. Measure baseline conditions first.</p><b>Deliverables</b><p>Annotated floor plan, measurement table, intervention ranking and evaluation plan.</p></article>
+    <article class="card"><span class="lab-tag">Project C</span><h3>Flood-aware community map</h3><p>Create a hazard-awareness map from public elevation, drainage and official flood information. Never enter floodwater or publish private household locations.</p><b>Deliverables</b><p>Map, source register, risk explanation, safe-response information and limitations.</p></article>
+  </div>
+  <div class="callout callout--note reveal"><span class="callout-label">Common project rubric · 20 marks</span><p>Problem definition 3 · Scientific evidence 4 · Method/design 4 · Analysis and uncertainty 4 · Feasibility and safety 3 · Communication 2.</p><p><b>Submission template:</b> Title · Research question · Background · Materials · Method · Results (tables/graphs with units) · Discussion · Limitations · Conclusion · References.</p><button class="btn btn-ghost" type="button" data-print="1">Print this lab guide</button></div>
+</div></section>
+"""
+page(filename="stem-lab.html", title="STEM Lab & Challenges", description="Six practical climate-science investigations, three team design projects, and assessment rubrics for students and teachers.", active="data", hero_html=stem_hero, body_html=stem_body, extra_scripts='<script src="js/climate-lab.js"></script>')
+
+# =========================================================
+# GLOBAL COUNTRY COMPARISONS
+# =========================================================
+compare_hero = hero_block(
+    eyebrow="Explore the numbers · Compare fairly",
+    h1="Global Comparisons",
+    lede="Compare territorial fossil-fuel and industrial CO₂ emissions per person with the share of electricity generated by renewables. Two different indicators, each with its own scope and limitations.",
+    ctas_html='<a href="data-explorer.html" class="btn btn-ghost">Climate indicators</a><a href="stem-lab.html" class="btn btn-primary">Use this data in a project →</a>',
+    media_html="", readout_cells=[
+        {"label": "Emissions dataset", "value": "2025", "decimals": 0, "suffix": "", "tone": "warm"},
+        {"label": "Electricity mix", "value": "2025", "decimals": 0, "suffix": "", "tone": "cool"},
+    ], narrow=True,
+)
+compare_body = """
+<section class="section"><div class="wrap">
+  <div class="chart-card reveal"><h3>CO₂ emissions per person</h3><p class="chart-meta">Tonnes of CO₂ per person in 2025, from fossil fuels and industry. Land-use change is excluded.</p><div class="chart-wrap"><canvas id="chart-country-co2" role="img" aria-label="Bar chart comparing 2025 territorial fossil and industrial carbon dioxide emissions per person"></canvas></div><p class="source-note">Source: Global Carbon Budget 2026 via <a href="https://ourworldindata.org/grapher/co-emissions-per-capita?country=NGA~IND~CHN~USA~OWID_WRL" target="_blank" rel="noopener">Our World in Data</a>. Nigeria 0.60, India 2.19, China 8.77, United States 14.50 and world 4.74 tonnes per person.</p></div>
+  <div class="chart-card reveal"><h3>Renewables in electricity generation</h3><p class="chart-meta">Share of electricity generated from renewable sources in 2025. Electricity only—not total energy consumption.</p><div class="chart-wrap"><canvas id="chart-country-renewables" role="img" aria-label="Bar chart comparing 2025 renewable electricity shares for Brazil, China, world, United States and India"></canvas></div><p class="source-note">Source: Ember 2026 via <a href="https://ourworldindata.org/grapher/electricity-mix?frequency=annual&metric=share_of_generation&source=renewables&tab=discrete-bar&time=latest" target="_blank" rel="noopener">Our World in Data</a>. Brazil 86.6%, China 37.0%, world 33.8%, United States 25.6%, India 24.1%. Nigeria is omitted from this chart because the source comparison did not provide a comparable 2025 figure.</p></div>
+  <div class="callout callout--note reveal"><span class="callout-label">How to read these comparisons</span><ul><li>Per-capita emissions are territorial fossil-fuel and industrial CO₂ divided by population; they are not a personal footprint.</li><li>They exclude land-use change and do not adjust for emissions embedded in imports and exports.</li><li>Renewable electricity share is not the same as the renewable share of all energy use.</li><li>National averages hide differences between regions, industries and households.</li><li>Data may be revised in later releases. Keep the dataset year and units with every copied chart.</li></ul></div>
+  <div class="chart-card reveal"><h3>Student data challenge</h3><p>Choose two countries. Explain why one has a higher per-person fossil CO₂ figure, then compare its electricity mix. Does a high renewable electricity share automatically mean low total emissions? What else would you investigate?</p><a class="btn btn-primary" href="stem-lab.html">Open the STEM Lab →</a></div>
+</div></section>
+"""
+page(filename="country-comparisons.html", title="Global Comparisons", description="Compare 2025 per-capita fossil CO2 emissions and renewable electricity generation shares with clear scope notes.", active="data", hero_html=compare_hero, body_html=compare_body, extra_scripts=CHART_SCRIPT + '\n<script src="js/climate-lab.js"></script>')
+
 # =========================================================
 # CLIMATE SIMULATOR
 # =========================================================
