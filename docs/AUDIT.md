@@ -38,9 +38,20 @@ The highest-priority finding was that the public class dashboard was publishing 
 4. **Scientific claims need periodic source review:** Historical values, annual rankings, simulator assumptions and dataset baselines should be checked against the cited source and observation period before each annual content refresh.
 5. **External data dependencies:** Live weather and climate feeds can be unavailable, delayed or change response formats. The site should retain clear source dates and fallback messaging.
 
+## Climate-learning expansion (31 December 2026)
+
+The next feature tranche adds:
+- A refreshed Data Explorer with WMO 2026 partial-year indicators, distinct NOAA station and global temperature measures, and clearly stated baselines.
+- Nigeria Climate Watch, grounded in NiMet's 2025 State of the Climate report and the World Bank Climate Change Knowledge Portal.
+- A STEM Lab with six investigations, three design projects, assessment rubrics and browser-local completion tracking.
+- Global comparisons for 2025 territorial fossil/industrial CO2 per capita and renewable electricity share, with scope caveats.
+- Data-source notes, installable-app shortcuts and unit tests for key content contracts.
+
+The 2026 WMO temperature figure is a January–September anomaly relative to 1850–1900. It is intentionally not appended to the NOAA annual chart that uses the 1901–2000 baseline. Mauna Loa CO2 is a station measurement, while WMO's 426.8 ppm is a global mean; the page labels these separately.
+
 ## Recommended next steps
 
 - Decide whether the source GitHub Issues should remain public. If individual submissions need confidentiality, move that workflow to a private, access-controlled system before collecting identifiable student information.
-- Add browser-based accessibility and responsive-device checks to the release process.
-- Review scientific statistics and source dates annually, keeping baselines explicit (for example, 1901–2000 versus 1951–1980).
+- Run keyboard, screen-reader, contrast and real-device accessibility checks before describing the site as fully accessibility-audited.
+- Review scientific statistics and source dates annually using `docs/CLIMATE_DATA.md`.
 - Consider a school-managed form/backend only if private learner-level reporting is required.
