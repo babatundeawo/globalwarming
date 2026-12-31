@@ -349,3 +349,38 @@ canvas { max-width:100%; }
   .back-to-top { width:42px; height:42px; right:12px; bottom:12px; }
   .update-toast, .ios-toast { width:calc(100vw - 24px); flex-wrap:wrap; }
 }
+
+
+/* Definitive header collision fix: use the existing accessible menu for
+   the long navigation list at every viewport width. */
+.site-header .nav {
+  display:flex !important; width:100% !important; max-width:none !important;
+  min-width:0 !important; justify-content:space-between !important;
+  align-items:center !important; flex-wrap:nowrap !important;
+  gap:12px !important; padding-inline:clamp(12px,2vw,28px) !important;
+}
+.site-header .nav > .brand {
+  display:flex !important; flex:1 1 auto !important; min-width:0 !important;
+  max-width:none !important; overflow:hidden; white-space:nowrap;
+}
+.site-header .nav > .brand > span:last-child {
+  min-width:0; overflow:hidden; text-overflow:ellipsis;
+}
+.site-header .nav > .nav-desktop {
+  display:none !important; visibility:hidden !important; pointer-events:none !important;
+}
+.site-header .nav > .nav-cta {
+  display:flex !important; flex:0 0 auto !important; align-items:center !important;
+  justify-content:flex-end !important; min-width:0 !important; gap:8px !important;
+}
+.site-header .nav .menu-btn {
+  display:flex !important; flex:0 0 44px !important; width:44px !important;
+  height:44px !important; align-items:center !important; justify-content:center !important;
+  visibility:visible !important;
+}
+@media (max-width:700px) {
+  .site-header .nav { height:64px !important; padding-inline:12px !important; }
+  .site-header .nav > .brand { font-size:.92rem; }
+  .site-header .nav > .brand small { display:none !important; }
+  .site-header .nav > .nav-cta > .btn-ghost { display:none !important; }
+}
