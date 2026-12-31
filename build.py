@@ -1503,7 +1503,7 @@ nigeria_body = """
   <div class="callout callout--try reveal"><span class="callout-label">Local research question</span><p>How do temperature, rainfall and land use shape climate risk in your local government area? Use the STEM Lab to plan a small investigation without collecting personal or sensitive information.</p><a class="btn btn-primary" href="stem-lab.html">Open STEM Lab →</a></div>
 </div></section>
 """
-page(filename="nigeria-climate.html", title="Nigeria Climate Watch", description="Nigeria-focused climate observations, heat and flood risks, scientific context and community adaptation.", active="data", hero_html=nigeria_hero, body_html=nigeria_body)
+page(filename="nigeria-climate.html", title="Nigeria Climate Watch", description="Nigeria-focused climate observations, heat and flood risks, scientific context and community adaptation.", active="data", hero_html=nigeria_hero, body_html=nigeria_body, extra_scripts=CHART_SCRIPT + '\n<script src="js/charts.js"></script>')
 
 # =========================================================
 # STEM LAB AND CHALLENGES
@@ -1538,7 +1538,7 @@ stem_body = """
   <div class="callout callout--note reveal"><span class="callout-label">Common project rubric · 20 marks</span><p>Problem definition 3 · Scientific evidence 4 · Method/design 4 · Analysis and uncertainty 4 · Feasibility and safety 3 · Communication 2.</p><p><b>Submission template:</b> Title · Research question · Background · Materials · Method · Results (tables/graphs with units) · Discussion · Limitations · Conclusion · References.</p><button class="btn btn-ghost" type="button" data-print="1">Print this lab guide</button></div>
 </div></section>
 """
-page(filename="stem-lab.html", title="STEM Lab & Challenges", description="Six practical climate-science investigations, three team design projects, and assessment rubrics for students and teachers.", active="data", hero_html=stem_hero, body_html=stem_body, extra_scripts=CHART_SCRIPT + '\n<script src="js/charts.js"></script>\n<script src="js/climate-lab.js"></script>')
+page(filename="stem-lab.html", title="STEM Lab & Challenges", description="Six practical climate-science investigations, three team design projects, and assessment rubrics for students and teachers.", active="data", hero_html=stem_hero, body_html=stem_body, extra_scripts='<script src="js/climate-lab.js"></script>')
 
 # =========================================================
 # GLOBAL COUNTRY COMPARISONS
