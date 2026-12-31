@@ -1,121 +1,110 @@
-"""
-Reads every "Check-in: ..." Issue in this repo via the GitHub REST API and
-writes roster-data.json, the file class-dashboard.html fetches and renders.
+"""Build a privacy-preserving summary of course check-ins for the public dashboard.
 
-Runs inside GitHub Actions (see .github/workflows/update-dashboard.yml),
-using the automatically-provided GITHUB_TOKEN: no secrets to set up, no
-third-party service involved. Standard library only, no pip installs.
+Individual check-in Issues remain in GitHub and may be public. This script
+uses names only in memory to count distinct learners; it never writes names,
+class codes, notes, lesson lists, or issue URLs to the published JSON.
 """
 import json
 import os
 import re
 import sys
-import urllib.request
+import tempfile
 import urllib.error
+import urllib.request
 from datetime import datetime, timezone
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 OUT_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "roster-data.json")
-
-NAME_RE = re.compile(r"\*\*Name:\*\*\s*(.+)")
-CLASS_RE = re.compile(r"\*\*Class:\*\*\s*(.+)")
-PROGRESS_RE = re.compile(r"\*\*Progress:\*\*\s*(\d+)\s*of\s*8")
-LESSON_RE = re.compile(r"-\s*Lesson\s*(\d+):")
+NAME_RE = re.compile(r"^\*\*Name:\*\*\s*(.+)$", re.MULTILINE)
+PROGRESS_RE = re.compile(r"^\*\*Progress:\*\*\s*(\d+)\s*of\s*8\b", re.MULTILINE)
 
 
 def api_get(path):
-    url = "https://api.github.com" + path
-    req = urllib.request.Request(url, headers={
+    if not TOKEN:
+        raise RuntimeError("GITHUB_TOKEN is required to read class check-ins")
+    req = urllib.request.Request("https://api.github.com" + path, headers={
         "Authorization": "Bearer " + TOKEN,
         "Accept": "application/vnd.github+json",
-        "User-Agent": "global-warming-explorer-dashboard-bot",
+        "User-Agent": "global-warming-explorer-dashboard",
         "X-GitHub-Api-Version": "2022-11-28",
     })
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    with urllib.request.urlopen(req, timeout=20) as response:
+        return json.loads(response.read().decode("utf-8"))
 
 
 def fetch_all_issues():
+    """Fetch every issue page; fail rather than publish a misleading partial count."""
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", REPO):
+        raise RuntimeError("GITHUB_REPOSITORY must be an owner/repository value")
     issues = []
-    page = 1
-    while page <= 20:  # safety cap: 2000 issues max
-        try:
-            data = api_get("/repos/%s/issues?state=all&per_page=100&page=%d" % (REPO, page))
-        except urllib.error.HTTPError as e:
-            print("GitHub API error on page %d: %s" % (page, e), file=sys.stderr)
-            break
-        if not data:
-            break
+    for page in range(1, 21):
+        data = api_get("/repos/%s/issues?state=all&per_page=100&page=%d" % (REPO, page))
+        if not isinstance(data, list):
+            raise RuntimeError("GitHub returned an unexpected issues response")
         issues.extend(data)
         if len(data) < 100:
-            break
-        page += 1
-    return issues
+            return issues
+    raise RuntimeError("Issue pagination reached the 2,000-item safety limit")
 
 
 def parse_checkin(issue):
-    if issue.get("pull_request"):
-        return None
-    title = issue.get("title") or ""
-    if not title.lower().startswith("check-in"):
+    """Return only minimal in-memory fields needed for aggregate counts."""
+    if issue.get("pull_request") or not (issue.get("title") or "").strip().lower().startswith("check-in"):
         return None
     body = issue.get("body") or ""
-    name_m = NAME_RE.search(body)
-    if not name_m:
+    name_match = NAME_RE.search(body)
+    progress_match = PROGRESS_RE.search(body)
+    if not name_match or not name_match.group(1).strip():
         return None
-    class_m = CLASS_RE.search(body)
-    progress_m = PROGRESS_RE.search(body)
-    lessons = sorted(set(int(n) for n in LESSON_RE.findall(body)))
+    progress = int(progress_match.group(1)) if progress_match else 0
+    if not 0 <= progress <= 8:
+        return None
+    return {"identity": name_match.group(1).strip().casefold(), "progress": progress}
+
+
+def summarize_checkins(checkins):
+    """Return aggregate values only; never include learner identifiers."""
+    best_progress = {}
+    for item in checkins:
+        identity = item["identity"]
+        best_progress[identity] = max(best_progress.get(identity, 0), item["progress"])
+    total_students = len(best_progress)
+    values = list(best_progress.values())
     return {
-        "name": name_m.group(1).strip()[:80],
-        "class_code": class_m.group(1).strip()[:60] if class_m else "",
-        "progress": int(progress_m.group(1)) if progress_m else len(lessons),
-        "lessons": lessons,
-        "issue_number": issue.get("number"),
-        "issue_url": issue.get("html_url"),
-        "created_at": issue.get("created_at"),
-        "updated_at": issue.get("updated_at") or issue.get("created_at"),
-        "state": issue.get("state"),
+        "schema_version": 2,
+        "total_checkins": len(checkins),
+        "total_students": total_students,
+        "average_progress": round(sum(values) / total_students, 2) if total_students else 0,
+        "completed_students": sum(1 for value in values if value >= 8),
     }
+
+
+def write_summary(summary):
+    """Atomically replace the JSON file so an interrupted write cannot corrupt it."""
+    output = {"generated_at": datetime.now(timezone.utc).isoformat(), "repo": REPO, **summary}
+    directory = os.path.dirname(OUT_PATH)
+    fd, temp_path = tempfile.mkstemp(prefix=".roster-", suffix=".json", dir=directory)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            json.dump(output, handle, indent=2)
+            handle.write("\n")
+        os.replace(temp_path, OUT_PATH)
+    finally:
+        if os.path.exists(temp_path):
+            os.unlink(temp_path)
 
 
 def main():
-    if not REPO:
-        print("GITHUB_REPOSITORY not set, nothing to do.", file=sys.stderr)
-        sys.exit(0)
-
-    issues = fetch_all_issues()
-    checkins = []
-    for issue in issues:
-        parsed = parse_checkin(issue)
-        if parsed:
-            checkins.append(parsed)
-
-    checkins.sort(key=lambda c: c["created_at"] or "", reverse=True)
-
-    # de-duplicate into a "current standing" per student name, keeping their
-    # best (highest-progress) check-in
-    students = {}
-    for c in checkins:
-        key = c["name"].strip().lower()
-        if key not in students or c["progress"] > students[key]["progress"]:
-            students[key] = c
-    student_list = sorted(students.values(), key=lambda c: (-c["progress"], c["name"].lower()))
-
-    out = {
-        "generated_at": datetime.now(timezone.utc).isoformat(),
-        "repo": REPO,
-        "total_checkins": len(checkins),
-        "total_students": len(student_list),
-        "students": student_list,
-        "checkins": checkins[:300],
-    }
-
-    with open(OUT_PATH, "w", encoding="utf-8") as f:
-        json.dump(out, f, indent=2)
-
-    print("Wrote %s: %d students, %d check-ins" % (OUT_PATH, len(student_list), len(checkins)))
+    try:
+        issues = fetch_all_issues()
+        checkins = [item for issue in issues if (item := parse_checkin(issue))]
+        summary = summarize_checkins(checkins)
+        write_summary(summary)
+    except (RuntimeError, ValueError, urllib.error.URLError, json.JSONDecodeError) as exc:
+        print("Could not safely refresh the class summary: %s" % exc, file=sys.stderr)
+        sys.exit(1)
+    print("Wrote aggregate class summary: %(total_students)s learners, %(total_checkins)s check-ins" % summary)
 
 
 if __name__ == "__main__":
