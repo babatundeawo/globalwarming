@@ -295,6 +295,9 @@ def nav_html(active):
       <div class="mm-section"><h4>Take Action</h4>%s</div>
       <div class="mm-section"><h4>Go further</h4>
         <a href="data-explorer.html">Data Explorer</a>
+        <a href="nigeria-climate.html">Nigeria Climate Watch</a>
+        <a href="stem-lab.html">STEM Lab &amp; Challenges</a>
+        <a href="country-comparisons.html">Global Comparisons</a>
         <a href="simulator.html">Climate Simulator</a>
         <a href="quiz.html">Quiz</a>
         <a href="glossary.html">Glossary</a>
