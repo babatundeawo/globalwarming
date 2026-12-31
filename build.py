@@ -1572,7 +1572,7 @@ sim_hero = hero_block(
     lede="Drag the CO2 slider and watch it happen: more CO2 molecules in the atmosphere band mean more heat gets bounced back to the surface instead of escaping to space. This is a simplified, illustrative model, not a forecast, built on the same logarithmic CO2-warming relationship climate scientists actually use.",
     ctas_html='<a href="quiz.html" class="btn btn-primary">Next: take the quiz →</a>',
     media_html="", readout_cells=[
-        {"label": "Today's CO2 level", "value": "427", "decimals": 0, "suffix": " ppm", "tone": "warm"},
+        {"label": "Mauna Loa annual mean, 2025", "value": "427.35", "decimals": 2, "suffix": " ppm", "tone": "warm"},
         {"label": "Pre-industrial baseline", "value": "280", "decimals": 0, "suffix": " ppm", "tone": ""},
     ],
     narrow=True,
@@ -1590,10 +1590,10 @@ sim_body = """
           <input type="range" id="sim-co2-slider" min="280" max="1000" step="1" value="427" aria-label="Atmospheric CO2, parts per million">
           <span class="sim-ppm-readout" id="sim-ppm-readout">427 ppm</span>
         </div>
-        <p class="sim-milestone" id="sim-milestone-label">Today (2025 Mauna Loa annual mean)</p>
+        <p class="sim-milestone" id="sim-milestone-label">2025 Mauna Loa annual mean</p>
         <div class="sim-presets">
           <button type="button" class="sim-preset" data-ppm="280">Pre-industrial (1850)</button>
-          <button type="button" class="sim-preset" data-ppm="427">Today (2025)</button>
+          <button type="button" class="sim-preset" data-ppm="427">2025 annual mean</button>
           <button type="button" class="sim-preset" data-ppm="450">1.5°C pathway (~450)</button>
           <button type="button" class="sim-preset" data-ppm="560">Double CO2 (560)</button>
           <button type="button" class="sim-preset" data-ppm="800">High-emissions 2100 (~800)</button>
