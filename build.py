@@ -2417,7 +2417,7 @@ def write_manifest():
     manifest = {
         "name": "Global Warming Explorer",
         "short_name": "GW Explorer",
-        "description": "Interactive climate-science learning site: an 8-lesson guided course, live weather, a CO2 and temperature data explorer, a simulator and a quiz.",
+        "description": "Interactive climate-science learning site with current climate indicators, Nigeria Climate Watch, country comparisons, practical STEM investigations, an 8-lesson course and a climate simulator.",
         "id": SITE_PATH,
         "start_url": SITE_PATH + "index.html?source=pwa",
         "scope": SITE_PATH,
@@ -2437,6 +2437,8 @@ def write_manifest():
         "shortcuts": [
             {"name": "Take the 8-lesson course", "short_name": "Course", "url": SITE_PATH + "course.html", "icons": icon(192)},
             {"name": "Data Explorer", "short_name": "Data", "url": SITE_PATH + "data-explorer.html", "icons": icon(192)},
+            {"name": "Nigeria Climate Watch", "short_name": "Nigeria", "url": SITE_PATH + "nigeria-climate.html", "icons": icon(192)},
+            {"name": "STEM Lab", "short_name": "STEM Lab", "url": SITE_PATH + "stem-lab.html", "icons": icon(192)},
             {"name": "Climate Simulator", "short_name": "Simulator", "url": SITE_PATH + "simulator.html", "icons": icon(192)},
             {"name": "Take the Quiz", "short_name": "Quiz", "url": SITE_PATH + "quiz.html", "icons": icon(192)},
         ],
