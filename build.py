@@ -252,12 +252,12 @@ def nav_html(active):
     tools_active = active in tool_keys
 
     def links(items):
-        return "\\n".join(
+        return "\n".join(
             '<a href="%s">%s</a>' % (href, label) for href, label, _ in items
         )
 
     learn_links = links([("course.html", "8-Lesson Course", "course")] + LEARN_ITEMS)
-    learn_links += "\\n" + "\\n".join(
+    learn_links += "\n" + "\n".join(
         '<a href="lesson-%s.html">Lesson %s</a>' % (n, n) for n in range(1, 9)
     )
     action_links = links(ACT_ITEMS)
