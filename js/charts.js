@@ -60,4 +60,29 @@
       }
     });
   }
+  var nigeriaHeatCanvas = document.getElementById("chart-nigeria-heat");
+  if (nigeriaHeatCanvas){
+    new Chart(nigeriaHeatCanvas, {
+      type: "bar",
+      data: {
+        labels: ["Nguru", "Maiduguri", "Sokoto", "Yola"],
+        datasets: [{
+          label: "Reported maximum temperature · 2025 (°C)",
+          data: [44.6, 44.5, 44.5, 45.0],
+          backgroundColor: ["#B94A12", "#E8772E", "#E8772E", "#B94A12"],
+          borderRadius: 8,
+          maxBarThickness: 70
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { min: 35, max: 50, title: { display: true, text: "Maximum temperature (°C)" }, grid: { color: "rgba(100,120,110,.15)" } },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+  }
+
 })();

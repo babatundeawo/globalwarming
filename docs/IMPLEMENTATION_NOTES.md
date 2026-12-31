@@ -39,3 +39,16 @@ The build workflow also runs the unit tests before the site checker.
 ## Limitations
 
 This change protects the deployed dashboard payload, not the GitHub Issues that are the source of check-ins. Public repository Issues remain public. Do not collect sensitive student information there.
+
+
+## Climate learning expansion
+
+- Reworked the Data Explorer to distinguish the WMO January–September 2026 pre-industrial anomaly from the NOAA 1901–2000 annual temperature series.
+- Added dated WMO 2026 indicators for atmospheric CO2, ocean heat, sea level and polar sea ice, with links to primary sources.
+- Added Nigeria Climate Watch with NiMet 2025 observations, a sourced selected-city heat chart, World Bank climate context and practical adaptation ideas.
+- Added six student investigations, three team design projects, submission structure and assessment rubrics in the STEM Lab.
+- STEM Lab task completion uses browser localStorage only; it does not submit student data.
+- Added country charts for 2025 per-capita territorial fossil/industrial CO2 and renewable electricity shares, with clear scope caveats.
+- Added responsive design tokens, PWA shortcuts, and an automatically generated app-shell cache that includes every generated page and JavaScript file.
+- Added content-contract tests and `docs/CLIMATE_DATA.md` to preserve source, period, units and baseline information.
+

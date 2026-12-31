@@ -89,6 +89,9 @@ ACT_ITEMS = [
 ]
 TAIL_ITEMS = [
     ("data-explorer.html", "Data Explorer", "data"),
+    ("nigeria-climate.html", "Nigeria Climate Watch", "data"),
+    ("stem-lab.html", "STEM Lab & Challenges", "data"),
+    ("country-comparisons.html", "Global Comparisons", "data"),
     ("simulator.html", "Simulator", "simulator"),
     ("quiz.html", "Quiz", "quiz"),
     ("glossary.html", "Glossary", "glossary"),
@@ -109,7 +112,10 @@ PAGES_DATA = [
     ("♻️", "Reduce, Reuse, Recycle", "The three Rs, in the order that matters", "recycle.html", "Take Action"),
     ("☀️", "Clean Energy", "Solar, wind, and Nigeria's untapped opportunity", "clean-energy.html", "Take Action"),
     ("✅", "Action Hub", "A tickable checklist of real actions", "action-hub.html", "Take Action"),
-    ("📊", "Data Explorer", "Live weather plus CO2, temperature and renewables charts", "data-explorer.html", "Go further"),
+    ("📊", "Data Explorer", "Live weather, climate indicators and sourced graphs", "data-explorer.html", "Go further"),
+    ("🇳🇬", "Nigeria Climate Watch", "Nigeria observations, climate risks and local resilience", "nigeria-climate.html", "Go further"),
+    ("🧪", "STEM Lab & Challenges", "Practical investigations, projects and assessment rubrics", "stem-lab.html", "Go further"),
+    ("🌐", "Global Comparisons", "Compare emissions and clean electricity across countries", "country-comparisons.html", "Go further"),
     ("🧪", "Climate Simulator", "Drag the CO2 slider and watch the greenhouse effect happen", "simulator.html", "Go further"),
     ("🎯", "Quiz", "Ten questions testing what you have learned", "quiz.html", "Go further"),
     ("📖", "Glossary & Sources", "Every tricky term, plus where the numbers come from", "glossary.html", "Go further"),
@@ -1408,82 +1414,43 @@ page(
 data_hero = hero_block(
     eyebrow="Go further · Data",
     h1="The Data Explorer",
-    lede="Three real, sourced datasets, visualised: the long climb of atmospheric CO2, the warmest years on record, and how fast renewables are growing, plus Nigeria's own 2025 flood numbers.",
+    lede="Explore current climate indicators, atmospheric CO₂, temperature records, ocean heat, sea level and the energy transition—with clear dates, units and scientific sources.",
     ctas_html='<a href="quiz.html" class="btn btn-primary">Next: take the quiz →</a>',
     media_html="", readout_cells=[
-        {"label": "CO2, Mauna Loa, 2025 average", "value": "427.4", "decimals": 1, "suffix": " ppm", "tone": "warm",
+        {"label": "Mauna Loa CO₂, 2025 annual mean", "value": "427.35", "decimals": 2, "suffix": " ppm", "tone": "warm",
          "id": "hero-co2-value", "label_id": "hero-co2-label", "badge_id": "hero-co2-badge"},
-        {"label": "3 warmest years on record", "value": "2023", "decimals": 0, "suffix": " to 2025", "tone": "alert"},
+        {"label": "Warmest years on record", "value": "4", "decimals": 0, "suffix": " · 2023–26", "tone": "alert"},
     ],
     narrow=True,
 )
 
 data_body = """
-<section class="section">
-  <div class="wrap">
-    <div class="chart-card reveal">
-      <h3>🌤️ Today's weather</h3>
-      <p class="chart-meta">Live, right now, defaults to Ibadan, or search any city</p>
-      <div id="weather-mount"></div>
-      <p class="source-note">Weather data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (free, no key, CC BY 4.0). One important distinction: this is <strong>weather</strong>, today, one place. The charts below are <strong>climate</strong>, decades, the whole planet. A hot or rainy day here says nothing about global warming on its own; see <a href="what-is-global-warming.html">Weather vs. Climate</a>.</p>
+<section class="section"><div class="wrap">
+  <div class="climate-snapshot reveal">
+    <span class="eyebrow">WMO State of the Climate · 2026 update</span><h2>The latest climate signals</h2>
+    <p>Latest published indicators available at the end of 2026. Partial-year estimates are clearly separated from final annual records.</p>
+    <div class="snapshot-grid">
+      <article class="snapshot-stat"><span class="snapshot-value">1.47°C</span><span class="snapshot-label">Global temperature anomaly, Jan–Sep 2026 vs 1850–1900</span><small>Preliminary nine-dataset average</small></article>
+      <article class="snapshot-stat"><span class="snapshot-value">426.8 ppm</span><span class="snapshot-label">Global mean atmospheric CO₂ in 2025</span><small>WMO greenhouse-gas bulletin</small></article>
+      <article class="snapshot-stat"><span class="snapshot-value">Record</span><span class="snapshot-label">Ocean heat content in 2025</span><small>Jan–Jul 2026 preliminary data suggest another record</small></article>
+      <article class="snapshot-stat"><span class="snapshot-value">Record</span><span class="snapshot-label">Global mean sea level in 2026</span><small>Satellite era began in 1993</small></article>
     </div>
-
-    <div class="chart-card reveal">
-      <h3>📡 Live right now</h3>
-      <p class="chart-meta">Fetched fresh on every visit, this is the site checking its own knowledge base against the real, current data</p>
-      <div class="live-readings" id="live-readings"><p class="chart-meta">Live figures are loading&hellip;</p></div>
-      <p class="source-note">Source: <a href="https://global-warming.org/" target="_blank" rel="noopener">global-warming.org</a>'s free API, itself republishing NOAA Mauna Loa CO2 and NASA GISTEMP global temperature data. This is the only panel on this page that updates itself. The charts and figures below it are annual/full-year data, so they'll keep reading "2025" until 2026 itself is over and NOAA publishes a final 2026 figure, that's normal, not stale.</p>
-    </div>
-
-    <div class="chart-card reveal">
-      <h3>Atmospheric CO2 is still climbing</h3>
-      <p class="chart-meta">Annual mean CO2 concentration, Mauna Loa Observatory, Hawaii (parts per million)</p>
-      <div class="chart-wrap"><canvas id="chart-co2"></canvas></div>
-      <p class="source-note">Source: NOAA Global Monitoring Laboratory, Mauna Loa Observatory annual mean CO2 records.</p>
-    </div>
-
-    <div class="chart-card reveal">
-      <h3>2023, 2024 and 2025: the three warmest years on record</h3>
-      <p class="chart-meta">Global surface temperature anomaly vs. the 20th-century (1901 to 2000) average</p>
-      <div class="chart-wrap"><canvas id="chart-warm"></canvas></div>
-      <p class="source-note">Source: NOAA National Centers for Environmental Information (NCEI), annual global climate reports. The ten warmest years on record have all occurred since 2015.</p>
-    </div>
-
-    <div class="chart-card reveal">
-      <h3>Renewables are closing in on coal</h3>
-      <p class="chart-meta">Share of global electricity generation from renewable sources</p>
-      <div style="display:grid;gap:14px;margin-top:10px;">
-        <div><div style="display:flex;justify-content:space-between;font-size:.85rem;font-weight:700;margin-bottom:4px;"><span>~2015</span><span>23%</span></div><div class="result-bar" style="background:var(--line-soft);"><span style="width:23%;background:var(--teal-200);"></span></div></div>
-        <div><div style="display:flex;justify-content:space-between;font-size:.85rem;font-weight:700;margin-bottom:4px;"><span>2024</span><span>32%</span></div><div class="result-bar" style="background:var(--line-soft);"><span style="width:32%;"></span></div></div>
-        <div><div style="display:flex;justify-content:space-between;font-size:.85rem;font-weight:700;margin-bottom:4px;"><span>2025</span><span>34%</span></div><div class="result-bar" style="background:var(--line-soft);"><span style="width:34%;"></span></div></div>
-      </div>
-      <p class="source-note">Source: International Energy Agency, Global Energy Review 2026, electricity supply.</p>
-    </div>
-
-    <div class="chart-card reveal">
-      <h3>Nigeria, 2025: a year of climate extremes</h3>
-      <div class="fact-strip" style="margin-top:6px;">
-        <div class="fact"><div class="fv">30 / 36</div><div class="fl">states flagged at high flood risk</div></div>
-        <div class="fact"><div class="fv">~15M</div><div class="fl">Nigerians estimated at flood risk</div></div>
-        <div class="fact"><div class="fv">42°C</div><div class="fl">peak heat recorded in the north</div></div>
-        <div class="fact"><div class="fv">35M</div><div class="fl">people projected at food-insecurity risk into 2026</div></div>
-      </div>
-      <p class="source-note">Sources: Nigeria's 2025 Annual Flood Outlook (NIHSA/NEMA), NiMet heat advisories, WFP food security projections.</p>
-    </div>
-
-    <div class="chart-card reveal">
-      <h3>🇳🇬 Nigeria at a glance: the longer trend</h3>
-      <p class="chart-meta">One extreme year matters less than the direction of travel. Here's what Nigeria's own weather agency has tracked over decades.</p>
-      <div class="fact-strip" style="margin-top:6px;">
-        <div class="fact"><div class="fv">+0.8°C</div><div class="fl">average annual warming, 1960s to 2006</div></div>
-        <div class="fact"><div class="fv">+1.1 to 2.5°C</div><div class="fl">projected further warming by 2060</div></div>
-        <div class="fact"><div class="fv">0.4 to 1.0m</div><div class="fl">projected sea-level rise by 2100</div></div>
-        <div class="fact"><div class="fv">7M</div><div class="fl">people hit by the 2012 floods, the last comparable event before 2025</div></div>
-      </div>
-      <p class="source-note">Sources: Nigerian Meteorological Agency (NiMet); UNEP/GRID Interactive Country Fiches, "Climate change · Nigeria"; 2012 flood impact figures from Nigeria's post-disaster needs assessment. These are historical and projected figures, not live data, unlike the panel above them.</p>
-    </div>
+    <p class="source-note">The 1.47°C value is a January–September estimate relative to 1850–1900. It is not a final 2026 annual value and must not be mixed with the NOAA chart below, which uses the 1901–2000 baseline.</p>
+    <p class="source-note">Source: <a href="https://wmo.int/media/press-release/state-of-climate-2026-gives-new-meaning-phrase-charts" target="_blank" rel="noopener">WMO State of the Climate 2026</a>.</p>
   </div>
-</section>
+  <div class="chart-card reveal"><h3>🌤️ Today's weather</h3><p class="chart-meta">Live conditions, defaulting to Ibadan. Search another city or use your location.</p><div id="weather-mount"></div><p class="source-note">Weather is a short-term condition at one place; climate is the long-term pattern. A hot day alone does not demonstrate global warming. Data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>.</p></div>
+  <div class="chart-card reveal"><h3>📡 Live climate readings</h3><p class="chart-meta">Retrieved when this page loads. Check provider timestamps and notes.</p><div class="live-readings" id="live-readings"><p class="chart-meta">Live figures are loading…</p></div><p class="source-note">Feed: <a href="https://global-warming.org/" target="_blank" rel="noopener">Global-warming.org API</a>, which republishes scientific data. It may be delayed or unavailable; it is not a substitute for official annual datasets.</p></div>
+  <div class="chart-card reveal"><h3>Atmospheric CO₂ keeps rising</h3><p class="chart-meta">Annual mean at Mauna Loa Observatory, ppm. Final annual series currently extends through 2025.</p><div class="chart-wrap"><canvas id="chart-co2" role="img" aria-label="Line chart of annual mean carbon dioxide concentration at Mauna Loa from 1958 to 2025"></canvas></div><p class="source-note">Source: <a href="https://gml.noaa.gov/ccgg/trends/data.html" target="_blank" rel="noopener">NOAA Global Monitoring Laboratory</a>. Mauna Loa is a monitoring station, not a global mean. Its 2025 annual mean was 427.35 ppm.</p></div>
+  <div class="chart-card reveal"><h3>Recent annual global temperature anomalies</h3><p class="chart-meta">NOAA anomaly relative to the 20th-century (1901–2000) average. This baseline differs from the WMO pre-industrial comparison above.</p><div class="chart-wrap"><canvas id="chart-warm" role="img" aria-label="Bar chart of global annual temperature anomalies for 2023 to 2025 relative to the 1901 to 2000 average"></canvas></div><p class="source-note">Source: <a href="https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/global/time-series" target="_blank" rel="noopener">NOAA NCEI</a>. The partial 2026 WMO value is displayed separately.</p></div>
+  <div class="indicator-grid reveal">
+    <article class="indicator-card"><span class="indicator-icon">🌊</span><span class="indicator-kicker">Ocean heat</span><strong>Record high</strong><p>Upper-2,000-metre ocean heat content reached a record in 2025. Preliminary observations through July 2026 indicate a further record.</p></article>
+    <article class="indicator-card"><span class="indicator-icon">📏</span><span class="indicator-kicker">Sea level</span><strong>Record high in 2026</strong><p>Global mean sea level reached a record in the satellite record. Local change varies with land movement, currents and regional factors.</p></article>
+    <article class="indicator-card"><span class="indicator-icon">🧊</span><span class="indicator-kicker">Polar sea ice</span><strong>Very low extremes</strong><p>WMO reports a very low Arctic annual maximum and the third-lowest Antarctic annual maximum in the satellite era in 2026.</p></article>
+  </div>
+  <p class="source-note">Sources: <a href="https://public.wmo.int/resources/publication-series/state-of-climate-update-cop/state-of-climate-update-cop31" target="_blank" rel="noopener">WMO COP31 climate update</a>; <a href="https://science.nasa.gov/earth/earth-observatory/arctic-sea-ice-shrinks-to-its-2026-minimum/" target="_blank" rel="noopener">NASA Arctic sea-ice update</a>.</p>
+  <div class="chart-card reveal"><h3>Renewable electricity is growing</h3><p class="chart-meta">Share of global electricity generation from renewable sources.</p><div class="renewable-bars"><div class="renewable-row"><span>2015</span><div class="renewable-track"><i style="width:23.8%"></i></div><b>23.8%</b></div><div class="renewable-row"><span>2024</span><div class="renewable-track"><i style="width:32%"></i></div><b>32.0%</b></div><div class="renewable-row"><span>2025</span><div class="renewable-track"><i style="width:33.8%"></i></div><b>33.8%</b></div></div><p class="source-note">Source: <a href="https://ourworldindata.org/grapher/electricity-mix?frequency=annual&metric=share_of_generation&source=renewables" target="_blank" rel="noopener">Our World in Data / Ember</a>. Electricity only—not transport, heating and all industrial energy.</p></div>
+  <div class="callout callout--try reveal"><span class="callout-label">Explore further</span><p>Investigate Nigeria's local observations, compare countries, or turn the datasets into practical investigations.</p><div class="hero-ctas"><a class="btn btn-primary" href="nigeria-climate.html">Nigeria Climate Watch →</a><a class="btn btn-ghost" href="country-comparisons.html">Compare countries →</a><a class="btn btn-ghost" href="stem-lab.html">STEM Lab →</a></div></div>
+</div></section>
 """
 
 page(
@@ -1496,6 +1463,106 @@ page(
     extra_scripts='<script src="js/weather.js"></script>\n' + CHART_SCRIPT + '\n<script src="js/charts.js"></script>\n<script src="js/live-data.js"></script>',
 )
 
+
+# =========================================================
+# NIGERIA CLIMATE WATCH
+# =========================================================
+nigeria_hero = hero_block(
+    eyebrow="Regional climate science · Nigeria",
+    h1="Nigeria Climate Watch",
+    lede="Explore what climate observations mean for Nigerian communities—from extreme heat and changing rainfall to floods, drought risk and practical adaptation. Evidence is labelled by source and observation period.",
+    ctas_html='<a href="stem-lab.html" class="btn btn-primary">Try a field investigation →</a><a href="data-explorer.html" class="btn btn-ghost">Global indicators</a>',
+    media_html="", readout_cells=[
+        {"label": "2025 heat", "value": "23", "decimals": 0, "suffix": " cities ≥40°C", "tone": "warm"},
+        {"label": "Warming trend", "value": "0.21", "decimals": 2, "suffix": "°C / decade since 1970", "tone": "alert"},
+    ], narrow=True,
+)
+nigeria_body = """
+<section class="section"><div class="wrap">
+  <div class="climate-snapshot reveal"><span class="eyebrow">NiMet · State of the Climate in Nigeria 2025</span><h2>What the national observations show</h2>
+    <div class="snapshot-grid">
+      <article class="snapshot-stat"><span class="snapshot-value">9 of 10</span><span class="snapshot-label">Years from 2016–2025 ranked among Nigeria's 12 warmest on record</span><small>NiMet report, 2025</small></article>
+      <article class="snapshot-stat"><span class="snapshot-value">23 cities</span><span class="snapshot-label">Recorded daytime temperatures of at least 40°C in 2025</span><small>NiMet report, 2025</small></article>
+      <article class="snapshot-stat"><span class="snapshot-value">44.6°C</span><span class="snapshot-label">Reported maximum temperature in Nguru, Yobe State</span><small>2025 observation</small></article>
+      <article class="snapshot-stat"><span class="snapshot-value">100 days</span><span class="snapshot-label">Days above 40°C reported for Nguru in 2025</span><small>Not a national average</small></article>
+    </div>
+    <p class="source-note">These are observations for 2025, not a forecast for 2027 or a claim that every Nigerian location experienced the same conditions. Primary source: <a href="https://nimet.gov.ng/downloader?file=admin%2Fuploads%2Fpublications%2F698f49a29a834_State+of+the+Climate+2025.pdf.pdf" target="_blank" rel="noopener">NiMet, State of the Climate in Nigeria 2025 (PDF)</a>.</p>
+  </div>
+  <div class="chart-card reveal"><h3>Selected 2025 extreme-heat observations</h3><p class="chart-meta">Reported maximum temperatures in four Nigerian cities; these are selected local extremes, not national mean temperatures.</p><div class="chart-wrap"><canvas id="chart-nigeria-heat" role="img" aria-label="Bar chart of reported 2025 maximum temperatures in Nguru, Maiduguri, Sokoto and Yola"></canvas></div><p class="source-note">Source: NiMet, State of the Climate in Nigeria 2025. Values: Nguru 44.6°C, Maiduguri 44.5°C, Sokoto 44.5°C, Yola 45.0°C.</p></div>
+  <div class="grid grid-2 reveal">
+    <article class="card"><span class="eyebrow">Historical context</span><h3>Warming and rainfall patterns</h3><p>The World Bank Climate Change Knowledge Portal reports an ERA5-based temperature trend of about 0.21°C per decade in Nigeria since 1970. Its country summary uses 1995–2014 as a historical baseline; projections are based on CMIP6 models and named emissions scenarios.</p><p><a href="https://climateknowledgeportal.worldbank.org/country/nigeria" target="_blank" rel="noopener">Explore Nigeria's climate profile →</a></p></article>
+    <article class="card"><span class="eyebrow">Recent impacts</span><h3>Floods and dry spells</h3><p>NiMet's 2025 report describes flood events in states including Niger, Kwara, Borno, Ondo and Rivers, alongside prolonged dry spells in parts of Oyo and Kwara. Local impacts depend on rainfall, drainage, land use, exposure and preparedness.</p><p><a href="https://nimet.gov.ng/" target="_blank" rel="noopener">NiMet official website →</a></p></article>
+  </div>
+  <div class="chart-card reveal"><h3>Understand climate risk—not just hazards</h3><p>Climate risk emerges from the interaction of a hazard (such as extreme heat or intense rainfall), exposure (people, farms, roads and buildings in harm's way), and vulnerability (how sensitive those systems are and how much capacity they have to respond).</p><div class="risk-flow"><div><b>Hazard</b><span>Heat · heavy rain · drought</span></div><strong>×</strong><div><b>Exposure</b><span>People · homes · crops · roads</span></div><strong>×</strong><div><b>Vulnerability</b><span>Infrastructure · income · preparedness</span></div></div><p class="source-note">Framework and interactive maps: <a href="https://climateknowledgeportal.worldbank.org/country/nigeria" target="_blank" rel="noopener">World Bank Climate Change Knowledge Portal</a>.</p></div>
+  <div class="chart-card reveal"><h3>Community resilience actions</h3><div class="grid grid-2">
+    <div><h4>Heat resilience</h4><ul><li>Improve shade and tree cover where suitable.</li><li>Provide drinking water and cooler rest areas.</li><li>Use official heat-health guidance for outdoor work and school.</li></ul></div>
+    <div><h4>Flood resilience</h4><ul><li>Maintain drainage channels through safe, planned work.</li><li>Protect wetlands and avoid building in high-risk floodways.</li><li>Use official warnings and community evacuation plans.</li></ul></div>
+    <div><h4>Farm and water resilience</h4><ul><li>Use locally appropriate planting calendars and forecasts.</li><li>Improve soil cover, water storage and efficient irrigation.</li><li>Diversify crops where agronomically appropriate.</li></ul></div>
+    <div><h4>Energy resilience</h4><ul><li>Assess solar, storage and efficient cooling options.</li><li>Protect critical equipment from flood and heat damage.</li><li>Measure energy use before choosing interventions.</li></ul></div>
+  </div></div>
+  <div class="callout callout--try reveal"><span class="callout-label">Local research question</span><p>How do temperature, rainfall and land use shape climate risk in your local government area? Use the STEM Lab to plan a small investigation without collecting personal or sensitive information.</p><a class="btn btn-primary" href="stem-lab.html">Open STEM Lab →</a></div>
+</div></section>
+"""
+page(filename="nigeria-climate.html", title="Nigeria Climate Watch", description="Nigeria-focused climate observations, heat and flood risks, scientific context and community adaptation.", active="data", hero_html=nigeria_hero, body_html=nigeria_body, extra_scripts=CHART_SCRIPT + '\n<script src="js/charts.js"></script>')
+
+# =========================================================
+# STEM LAB AND CHALLENGES
+# =========================================================
+stem_hero = hero_block(
+    eyebrow="Investigate · Measure · Explain · Design",
+    h1="STEM Lab & Challenges",
+    lede="Turn climate science into practical work. Each investigation has a question, materials, method, analysis prompts and an assessment rubric. Progress is saved only in this browser on this device.",
+    ctas_html='<a href="course.html" class="btn btn-ghost">Guided lessons</a><a href="nigeria-climate.html" class="btn btn-primary">Local climate context →</a>',
+    media_html="", readout_cells=[
+        {"label": "Investigations", "value": "6", "decimals": 0, "suffix": "", "tone": "cool"},
+        {"label": "Design projects", "value": "3", "decimals": 0, "suffix": "", "tone": "warm"},
+    ], narrow=True,
+)
+stem_body = """
+<section class="section"><div class="wrap">
+  <div class="lab-progress reveal"><div><b id="lab-progress-count">0 of 6 investigations complete</b><p class="chart-meta">Checklist progress is stored locally in this browser. It is not sent to a teacher or uploaded to the website.</p></div><div class="lab-progress-track"><span id="lab-progress-bar"></span></div></div>
+  <div class="lab-grid">
+    <article class="lab-card reveal"><span class="lab-tag">Investigation 01 · 7 days</span><h3>Measure your microclimate</h3><p><b>Question:</b> How do shaded and sunny locations differ in temperature?</p><p><b>Materials:</b> Thermometer or sensor, notebook, clock, safe shaded and sunny sites.</p><ol><li>Choose two locations on the same school grounds.</li><li>Measure at the same times daily for seven days.</li><li>Keep sensor height and exposure consistent.</li><li>Calculate daily differences and plot both series.</li></ol><p><b>Analyse:</b> Which site is warmer? How do cloud, wind and time affect readings? What are the limits of a one-week study?</p><div class="rubric"><b>Assessment · 10 marks</b><span>Fair method 2 · Complete data 2 · Graph and units 2 · Interpretation 2 · Limitations 2</span></div><label class="lab-check"><input type="checkbox" data-lab-task="microclimate"> Mark investigation complete</label></article>
+    <article class="lab-card reveal"><span class="lab-tag">Investigation 02 · 14 days</span><h3>Weather versus climate</h3><p><b>Question:</b> How does daily weather compare with a long-term local climate pattern?</p><p><b>Materials:</b> Open-Meteo or NiMet records, spreadsheet or graph paper.</p><ol><li>Collect daily maximum temperature and rainfall for 14 days.</li><li>Find a published long-term monthly normal for the same location.</li><li>Compare the short sample with the normal, stating its period.</li><li>Explain why two weeks cannot establish a climate trend.</li></ol><p><b>Analyse:</b> What is an anomaly? What would a stronger study require?</p><div class="rubric"><b>Assessment · 10 marks</b><span>Data source 2 · Correct comparison 2 · Visualisation 2 · Reasoning 2 · Limitations 2</span></div><label class="lab-check"><input type="checkbox" data-lab-task="weather-climate"> Mark investigation complete</label></article>
+    <article class="lab-card reveal"><span class="lab-tag">Investigation 03 · 1 week</span><h3>School energy audit</h3><p><b>Question:</b> Where could a school reduce electricity use without reducing learning quality?</p><p><b>Materials:</b> Management permission, meter/bill data, appliance labels, audit sheet.</p><ol><li>List appliances and rated power; never open electrical equipment.</li><li>Estimate hours of use with staff permission.</li><li>Calculate energy as power (kW) × time (hours).</li><li>Identify efficiency actions and estimate savings.</li></ol><p><b>Analyse:</b> Which assumptions matter? How could a meter reading test the estimate?</p><div class="rubric"><b>Assessment · 10 marks</b><span>Safe method 2 · Data quality 2 · Calculations 2 · Feasible actions 2 · Communication 2</span></div><label class="lab-check"><input type="checkbox" data-lab-task="energy-audit"> Mark investigation complete</label></article>
+    <article class="lab-card reveal"><span class="lab-tag">Investigation 04 · 2 weeks</span><h3>Rainfall and drainage survey</h3><p><b>Question:</b> How does surface type affect where rainwater flows or collects?</p><p><b>Materials:</b> Site map, notebook, rainfall data, adult supervision.</p><ol><li>Sketch a small, safe school-ground area and mark surfaces.</li><li>After rain, observe water flow or pooling from a safe distance.</li><li>Note slopes, drains and permeable surfaces; never enter floodwater or drains.</li><li>Suggest one safe improvement and explain its likely effect.</li></ol><p><b>Analyse:</b> What evidence supports your explanation? What else affects flooding?</p><div class="rubric"><b>Assessment · 10 marks</b><span>Site sketch 2 · Observations 2 · Hazard awareness 2 · Explanation 2 · Proposal 2</span></div><label class="lab-check"><input type="checkbox" data-lab-task="drainage"> Mark investigation complete</label></article>
+    <article class="lab-card reveal"><span class="lab-tag">Investigation 05 · 3 days</span><h3>Solar cooker design test</h3><p><b>Question:</b> Which safe reflector and insulation design warms water most effectively?</p><p><b>Materials:</b> Cardboard, foil, dark container, clear cover, thermometer, water.</p><ol><li>Build a small solar cooker; do not use it to prepare food.</li><li>Use equal water volumes and starting temperatures.</li><li>Compare designs at the same time and orientation.</li><li>Record temperature every 10 minutes and plot results.</li></ol><p><b>Analyse:</b> How do reflection, absorption, insulation and clouds affect performance?</p><div class="rubric"><b>Assessment · 10 marks</b><span>Design 2 · Fair test 2 · Data and graph 2 · Explanation 2 · Safety 2</span></div><label class="lab-check"><input type="checkbox" data-lab-task="solar-cooker"> Mark investigation complete</label></article>
+    <article class="lab-card reveal"><span class="lab-tag">Investigation 06 · 1 week</span><h3>Carbon footprint estimation</h3><p><b>Question:</b> Which everyday activity contributes most to an example household or school footprint?</p><p><b>Materials:</b> Public calculator, fictional or anonymised example data, calculator.</p><ol><li>Use example data; do not collect classmates' or families' private bills.</li><li>Record assumptions for transport, electricity and waste.</li><li>Estimate emissions with a reputable calculator and stated factors.</li><li>Test how the result changes when one assumption changes.</li></ol><p><b>Analyse:</b> Which activity dominates? How uncertain is the estimate? What actions are equitable?</p><div class="rubric"><b>Assessment · 10 marks</b><span>Assumptions 2 · Calculation 2 · Uncertainty 2 · Action 2 · Reflection 2</span></div><label class="lab-check"><input type="checkbox" data-lab-task="footprint"> Mark investigation complete</label></article>
+  </div>
+  <h2 class="section-heading reveal">Team design projects</h2>
+  <div class="grid grid-3 reveal">
+    <article class="card"><span class="lab-tag">Project A</span><h3>Solar-powered study station</h3><p>Design a solar-powered lighting/charging concept. Estimate daily energy demand, panel output assumptions, storage, cost and safe installation requirements.</p><b>Deliverables</b><p>System diagram, energy calculations, bill of materials, safety notes and a three-minute pitch.</p></article>
+    <article class="card"><span class="lab-tag">Project B</span><h3>Heat-resilient classroom</h3><p>Propose passive cooling improvements using shade, ventilation, roof reflectance and vegetation. Measure baseline conditions first.</p><b>Deliverables</b><p>Annotated floor plan, measurement table, intervention ranking and evaluation plan.</p></article>
+    <article class="card"><span class="lab-tag">Project C</span><h3>Flood-aware community map</h3><p>Create a hazard-awareness map from public elevation, drainage and official flood information. Never enter floodwater or publish private household locations.</p><b>Deliverables</b><p>Map, source register, risk explanation, safe-response information and limitations.</p></article>
+  </div>
+  <div class="callout callout--note reveal"><span class="callout-label">Common project rubric · 20 marks</span><p>Problem definition 3 · Scientific evidence 4 · Method/design 4 · Analysis and uncertainty 4 · Feasibility and safety 3 · Communication 2.</p><p><b>Submission template:</b> Title · Research question · Background · Materials · Method · Results (tables/graphs with units) · Discussion · Limitations · Conclusion · References.</p><button class="btn btn-ghost" type="button" data-print="1">Print this lab guide</button></div>
+</div></section>
+"""
+page(filename="stem-lab.html", title="STEM Lab & Challenges", description="Six practical climate-science investigations, three team design projects, and assessment rubrics for students and teachers.", active="data", hero_html=stem_hero, body_html=stem_body, extra_scripts='<script src="js/climate-lab.js"></script>')
+
+# =========================================================
+# GLOBAL COUNTRY COMPARISONS
+# =========================================================
+compare_hero = hero_block(
+    eyebrow="Explore the numbers · Compare fairly",
+    h1="Global Comparisons",
+    lede="Compare territorial fossil-fuel and industrial CO₂ emissions per person with the share of electricity generated by renewables. Two different indicators, each with its own scope and limitations.",
+    ctas_html='<a href="data-explorer.html" class="btn btn-ghost">Climate indicators</a><a href="stem-lab.html" class="btn btn-primary">Use this data in a project →</a>',
+    media_html="", readout_cells=[
+        {"label": "Emissions dataset", "value": "2025", "decimals": 0, "suffix": "", "tone": "warm"},
+        {"label": "Electricity mix", "value": "2025", "decimals": 0, "suffix": "", "tone": "cool"},
+    ], narrow=True,
+)
+compare_body = """
+<section class="section"><div class="wrap">
+  <div class="chart-card reveal"><h3>CO₂ emissions per person</h3><p class="chart-meta">Tonnes of CO₂ per person in 2025, from fossil fuels and industry. Land-use change is excluded.</p><div class="chart-wrap"><canvas id="chart-country-co2" role="img" aria-label="Bar chart comparing 2025 territorial fossil and industrial carbon dioxide emissions per person"></canvas></div><p class="source-note">Source: Global Carbon Budget 2026 via <a href="https://ourworldindata.org/grapher/co-emissions-per-capita?country=NGA~IND~CHN~USA~OWID_WRL" target="_blank" rel="noopener">Our World in Data</a>. Nigeria 0.60, India 2.19, China 8.77, United States 14.50 and world 4.74 tonnes per person.</p></div>
+  <div class="chart-card reveal"><h3>Renewables in electricity generation</h3><p class="chart-meta">Share of electricity generated from renewable sources in 2025. Electricity only—not total energy consumption.</p><div class="chart-wrap"><canvas id="chart-country-renewables" role="img" aria-label="Bar chart comparing 2025 renewable electricity shares for Brazil, China, world, United States and India"></canvas></div><p class="source-note">Source: Ember 2026 via <a href="https://ourworldindata.org/grapher/electricity-mix?frequency=annual&metric=share_of_generation&source=renewables&tab=discrete-bar&time=latest" target="_blank" rel="noopener">Our World in Data</a>. Brazil 86.6%, China 37.0%, world 33.8%, United States 25.6%, India 24.1%. Nigeria is omitted from this chart because the source comparison did not provide a comparable 2025 figure.</p></div>
+  <div class="callout callout--note reveal"><span class="callout-label">How to read these comparisons</span><ul><li>Per-capita emissions are territorial fossil-fuel and industrial CO₂ divided by population; they are not a personal footprint.</li><li>They exclude land-use change and do not adjust for emissions embedded in imports and exports.</li><li>Renewable electricity share is not the same as the renewable share of all energy use.</li><li>National averages hide differences between regions, industries and households.</li><li>Data may be revised in later releases. Keep the dataset year and units with every copied chart.</li></ul></div>
+  <div class="chart-card reveal"><h3>Student data challenge</h3><p>Choose two countries. Explain why one has a higher per-person fossil CO₂ figure, then compare its electricity mix. Does a high renewable electricity share automatically mean low total emissions? What else would you investigate?</p><a class="btn btn-primary" href="stem-lab.html">Open the STEM Lab →</a></div>
+</div></section>
+"""
+page(filename="country-comparisons.html", title="Global Comparisons", description="Compare 2025 per-capita fossil CO2 emissions and renewable electricity generation shares with clear scope notes.", active="data", hero_html=compare_hero, body_html=compare_body, extra_scripts=CHART_SCRIPT + '\n<script src="js/climate-lab.js"></script>')
+
 # =========================================================
 # CLIMATE SIMULATOR
 # =========================================================
@@ -1505,7 +1572,7 @@ sim_hero = hero_block(
     lede="Drag the CO2 slider and watch it happen: more CO2 molecules in the atmosphere band mean more heat gets bounced back to the surface instead of escaping to space. This is a simplified, illustrative model, not a forecast, built on the same logarithmic CO2-warming relationship climate scientists actually use.",
     ctas_html='<a href="quiz.html" class="btn btn-primary">Next: take the quiz →</a>',
     media_html="", readout_cells=[
-        {"label": "Today's CO2 level", "value": "427", "decimals": 0, "suffix": " ppm", "tone": "warm"},
+        {"label": "Mauna Loa annual mean, 2025", "value": "427.35", "decimals": 2, "suffix": " ppm", "tone": "warm"},
         {"label": "Pre-industrial baseline", "value": "280", "decimals": 0, "suffix": " ppm", "tone": ""},
     ],
     narrow=True,
@@ -1523,10 +1590,10 @@ sim_body = """
           <input type="range" id="sim-co2-slider" min="280" max="1000" step="1" value="427" aria-label="Atmospheric CO2, parts per million">
           <span class="sim-ppm-readout" id="sim-ppm-readout">427 ppm</span>
         </div>
-        <p class="sim-milestone" id="sim-milestone-label">Today (2025 Mauna Loa annual mean)</p>
+        <p class="sim-milestone" id="sim-milestone-label">2025 Mauna Loa annual mean</p>
         <div class="sim-presets">
           <button type="button" class="sim-preset" data-ppm="280">Pre-industrial (1850)</button>
-          <button type="button" class="sim-preset" data-ppm="427">Today (2025)</button>
+          <button type="button" class="sim-preset" data-ppm="427">2025 annual mean</button>
           <button type="button" class="sim-preset" data-ppm="450">1.5°C pathway (~450)</button>
           <button type="button" class="sim-preset" data-ppm="560">Double CO2 (560)</button>
           <button type="button" class="sim-preset" data-ppm="800">High-emissions 2100 (~800)</button>
@@ -2350,7 +2417,7 @@ def write_manifest():
     manifest = {
         "name": "Global Warming Explorer",
         "short_name": "GW Explorer",
-        "description": "Interactive climate-science learning site: an 8-lesson guided course, live weather, a CO2 and temperature data explorer, a simulator and a quiz.",
+        "description": "Interactive climate-science learning site with current climate indicators, Nigeria Climate Watch, country comparisons, practical STEM investigations, an 8-lesson course and a climate simulator.",
         "id": SITE_PATH,
         "start_url": SITE_PATH + "index.html?source=pwa",
         "scope": SITE_PATH,
@@ -2370,6 +2437,8 @@ def write_manifest():
         "shortcuts": [
             {"name": "Take the 8-lesson course", "short_name": "Course", "url": SITE_PATH + "course.html", "icons": icon(192)},
             {"name": "Data Explorer", "short_name": "Data", "url": SITE_PATH + "data-explorer.html", "icons": icon(192)},
+            {"name": "Nigeria Climate Watch", "short_name": "Nigeria", "url": SITE_PATH + "nigeria-climate.html", "icons": icon(192)},
+            {"name": "STEM Lab", "short_name": "STEM Lab", "url": SITE_PATH + "stem-lab.html", "icons": icon(192)},
             {"name": "Climate Simulator", "short_name": "Simulator", "url": SITE_PATH + "simulator.html", "icons": icon(192)},
             {"name": "Take the Quiz", "short_name": "Quiz", "url": SITE_PATH + "quiz.html", "icons": icon(192)},
         ],
