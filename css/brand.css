@@ -523,3 +523,20 @@ canvas { max-width:100%; }
   .site-header .nav-pop, .site-header .nav-pop a,
   .site-header .nav-group > .nav-link { transition:none; }
 }
+
+/* Keep the pointer path continuous from the trigger into its dropdown.
+   The transparent bridge covers the visual gap without changing the panel's
+   spacing, so hover remains active while the pointer moves into the menu. */
+.site-header .nav-desktop .nav-group { position:relative; }
+.site-header .nav-desktop .nav-pop {
+  top:calc(100% + 2px);
+}
+.site-header .nav-desktop .nav-pop::before {
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:-10px;
+  height:10px;
+  background:transparent;
+}
